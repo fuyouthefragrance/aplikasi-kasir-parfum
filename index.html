@@ -857,12 +857,123 @@
 
         async function handleConnectSupabase(event) {
             event.preventDefault();
-            const url = document.getElementById('sbUrlInput').value.trim();
-            const key = document.getElementById('sbKeyInput').value.trim();
-            if (!url || !key) return;
+            const rawUrl = document.getElementById('sbUrlInput').value.trim();
+            const rawKey = document.getElementById('sbKeyInput').value.trim();
+            // Bersihkan garis miring atau /rest/v1/ di ujung URL secara otomatis
+            const cleanUrl = rawUrl.replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
+            if (!cleanUrl || !rawKey) return;
 
-            await initSupabaseConnection(url, key, true);
+            await initSupabaseConnection(cleanUrl, rawKey, true);
             closeSupabaseModal();
+        }
+
+        async function initSupabaseConnection(url, key, seedIfEmpty = false) {
+            try {
+                if (typeof window.supabase === 'undefined') {
+                    showToast('SDK Supabase gagal dimuat. Periksa koneksi internet Anda.');
+                    return;
+                }
+                supabaseClient = window.supabase.createClient(url, key);
+                sbConfig = { url, key };
+
+                // Test query ke tabel products
+                const { data: dbProducts, error: errProd } = await supabaseClient
+                    .from('products')
+                    .select('*')
+                    .order('sku', { ascending: true });
+                if (errProd) {
+                    throw new Error(`Tabel products: ${errProd.message || errProd.code}`);
+                }
+
+                if (dbProducts.length === 0 && seedIfEmpty) {
+                    await syncAllInitialDataToSupabase();
+                } else if (dbProducts.length > 0) {
+                    products = dbProducts.map(r => ({
+                        id: r.id,
+                        sku: r.sku,
+                        name: r.name,
+                        category: r.category,
+                        costPerMl: Number(r.cost_per_ml) || 0,
+                        stock: Number(r.stock) || 0,
+                        minStock: Number(r.min_stock) || 50
+                    }));
+
+                    const { data: dbSales, error: errSales } = await supabaseClient
+                        .from('sales')
+                        .select('*')
+                        .order('created_at', { ascending: false });
+                    if (errSales) throw new Error(`Tabel sales: ${errSales.message}`);
+                    if (dbSales) {
+                        sales = dbSales.map(r => ({
+                            id: r.id,
+                            date: r.date,
+                            customer: r.customer,
+                            phone: r.phone || '',
+                            productId: r.product_id,
+                            packagingMl: Number(r.packaging_ml) || 30,
+                            bibitMlPerBottle: Number(r.bibit_ml_per_bottle) || 15,
+                            qty: Number(r.qty) || 1,
+                            unitPrice: Number(r.unit_price) || 0,
+                            unitCost: Number(r.unit_cost) || 0,
+                            note: r.note || ''
+                        }));
+                    }
+
+                    const { data: dbPurchases, error: errBuy } = await supabaseClient
+                        .from('purchases')
+                        .select('*')
+                        .order('created_at', { ascending: false });
+                    if (errBuy) throw new Error(`Tabel purchases: ${errBuy.message}`);
+                    if (dbPurchases) {
+                        purchases = dbPurchases.map(r => ({
+                            id: r.id,
+                            date: r.date,
+                            supplier: r.supplier,
+                            productId: r.product_id,
+                            qty: Number(r.qty) || 0,
+                            unitCost: Number(r.unit_cost) || 0,
+                            note: r.note || ''
+                        }));
+                    }
+                }
+
+                document.getElementById('dbStatusBadge').className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/50';
+                document.getElementById('dbStatusBadge').innerHTML = `<i class="fa-solid fa-cloud-check mr-1"></i> Cloud Supabase Aktif`;
+                document.getElementById('supabaseBtnLabel').textContent = 'Supabase Terhubung';
+                refreshAllViews();
+                showToast('Berhasil terhubung ke Cloud Supabase! Seluruh data tersinkronisasi.');
+            } catch (err) {
+                console.error('Supabase Error:', err);
+                supabaseClient = null;
+                const detailMsg = err && err.message ? err.message : 'Pastikan URL, Anon Key & SQL tabel sudah dibuat.';
+                showToast(`Gagal Supabase: ${detailMsg}`);
+            }
+        }
+
+        async function syncAllInitialDataToSupabase() {
+            if (!supabaseClient) return;
+            const prodRows = products.map(p => ({
+                id: p.id, sku: p.sku, name: p.name, category: p.category,
+                cost_per_ml: p.costPerMl, stock: p.stock, min_stock: p.minStock
+            }));
+            const { error: e1 } = await supabaseClient.from('products').upsert(prodRows);
+            if (e1) throw new Error(`Upload products gagal: ${e1.message}`);
+
+            const saleRows = sales.map(s => ({
+                id: s.id, date: s.date, customer: s.customer, phone: s.phone,
+                product_id: s.productId, packaging_ml: s.packagingMl,
+                bibit_ml_per_bottle: s.bibitMlPerBottle, qty: s.qty,
+                unit_price: s.unitPrice, unit_cost: s.unitCost, note: s.note
+            }));
+            const { error: e2 } = await supabaseClient.from('sales').upsert(saleRows);
+            if (e2) throw new Error(`Upload sales gagal: ${e2.message}`);
+
+            const buyRows = purchases.map(b => ({
+                id: b.id, date: b.date, supplier: b.supplier, product_id: b.productId,
+                qty: b.qty, unit_cost: b.unitCost, note: b.note
+            }));
+            const { error: e3 } = await supabaseClient.from('purchases').upsert(buyRows);
+            if (e3) throw new Error(`Upload purchases gagal: ${e3.message}`);
         }
 
         async function initSupabaseConnection(url, key, seedIfEmpty = false) {
