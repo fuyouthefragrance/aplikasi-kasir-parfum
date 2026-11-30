@@ -45,7 +45,6 @@
             background-color: #e2e8f0;
             color: #0f172a;
         }
-        /* Custom scrollbar */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #f1f5f9; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
@@ -71,62 +70,65 @@
                             <i class="fa-solid fa-hard-drive mr-1"></i> Mode Lokal PC
                         </span>
                     </div>
-                    <p class="text-xs text-slate-400">Sistem Kasir Penjualan, Pembelian Stok & Analitik Inventaris Parfum</p>
+                    <p class="text-xs text-slate-400">Sistem 5 Tabel Relasional: Pelanggan, Supplier, Barang, Penjualan & Pembelian</p>
                 </div>
             </div>
 
             <!-- Cloud Supabase & Local PC Storage Controls -->
             <div class="flex flex-wrap items-center gap-2">
-                <button onclick="openSupabaseModal()" id="btnSupabaseConnect" class="px-3 py-2 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/40 text-xs font-bold transition-all flex items-center gap-1.5" title="Hubungkan ke database cloud Supabase">
+                <button onclick="openSupabaseModal()" id="btnSupabaseConnect" class="px-3 py-2 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/40 text-xs font-bold transition-all flex items-center gap-1.5">
                     <i class="fa-solid fa-database text-emerald-400"></i>
                     <span id="supabaseBtnLabel">Koneksi Supabase</span>
                 </button>
 
                 <input type="file" id="importJsonInput" accept=".json" class="hidden" onchange="loadDatabaseFromPC(event)">
                 
-                <button onclick="document.getElementById('importJsonInput').click()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-semibold transition-all flex items-center gap-1.5" title="Muat file database .json dari folder PC Anda">
+                <button onclick="document.getElementById('importJsonInput').click()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-semibold transition-all flex items-center gap-1.5">
                     <i class="fa-solid fa-folder-open text-sky-400"></i>
                     <span>Buka PC (.json)</span>
                 </button>
 
-                <button onclick="saveDatabaseToPC()" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs shadow-md transition-all flex items-center gap-1.5 active:scale-95" title="Unduh & simpan seluruh data transaksi ke PC Anda">
+                <button onclick="saveDatabaseToPC()" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs shadow-md transition-all flex items-center gap-1.5 active:scale-95">
                     <i class="fa-solid fa-floppy-disk"></i>
                     <span>Simpan PC (.json)</span>
                 </button>
 
-                <button onclick="exportReportCSV()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition-all flex items-center gap-1.5" title="Ekspor laporan penjualan & stok ke CSV Excel">
+                <button onclick="exportReportCSV()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition-all flex items-center gap-1.5">
                     <i class="fa-solid fa-file-csv"></i>
                     <span class="hidden sm:inline">CSV</span>
                 </button>
             </div>
         </div>
 
-        <!-- Navigation Tabs -->
+        <!-- Navigation Tabs (6 Tabs covering Dashboard + All 5 Relational Tables) -->
         <div class="bg-white text-slate-800 border-b border-slate-200 px-4 sm:px-6 py-2">
             <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-                <nav class="flex flex-wrap items-center gap-1.5">
-                    <button onclick="switchPage('dashboard')" id="nav-dashboard" class="nav-btn-active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2">
+                <nav class="flex flex-wrap items-center gap-1">
+                    <button onclick="switchPage('dashboard')" id="nav-dashboard" class="nav-btn-active px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5">
                         <i class="fa-solid fa-chart-pie"></i>
-                        <span>1. Dashboard & Analisa</span>
+                        <span>Dashboard</span>
                     </button>
-                    <button onclick="switchPage('penjualan')" id="nav-penjualan" class="nav-btn-inactive px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2">
+                    <button onclick="switchPage('penjualan')" id="nav-penjualan" class="nav-btn-inactive px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5">
                         <i class="fa-solid fa-cash-register"></i>
-                        <span>2. Penjualan (POS)</span>
+                        <span>Penjualan</span>
                     </button>
-                    <button onclick="switchPage('pembelian')" id="nav-pembelian" class="nav-btn-inactive px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2">
+                    <button onclick="switchPage('pembelian')" id="nav-pembelian" class="nav-btn-inactive px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5">
                         <i class="fa-solid fa-truck-ramp-box"></i>
-                        <span>3. Pembelian / Restock</span>
+                        <span>Pembelian</span>
                     </button>
-                    <button onclick="switchPage('produk')" id="nav-produk" class="nav-btn-inactive px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2">
+                    <button onclick="switchPage('produk')" id="nav-produk" class="nav-btn-inactive px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5">
                         <i class="fa-solid fa-boxes-stacked"></i>
-                        <span>4. Master Produk & Stok</span>
+                        <span>Master Barang</span>
+                    </button>
+                    <button onclick="switchPage('pelanggan')" id="nav-pelanggan" class="nav-btn-inactive px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Master Pelanggan</span>
+                    </button>
+                    <button onclick="switchPage('supplier')" id="nav-supplier" class="nav-btn-inactive px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-industry"></i>
+                        <span>Master Supplier</span>
                     </button>
                 </nav>
-
-                <div class="text-[11px] text-slate-500 hidden md:flex items-center gap-2" id="storageHintText">
-                    <i class="fa-solid fa-circle-info text-amber-500"></i>
-                    <span>Hubungkan <strong>Supabase</strong> untuk sync cloud otomatis, atau klik <strong>Simpan PC (.json)</strong> untuk backup lokal.</span>
-                </div>
             </div>
         </div>
     </header>
@@ -138,10 +140,8 @@
         <!-- PAGE 1: DASHBOARD & ANALISA POTENSI PRODUK                            -->
         <!-- ===================================================================== -->
         <section id="page-dashboard" class="space-y-6">
-            
             <!-- 4 KPI Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <!-- Total Penjualan -->
                 <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm border-t-4 border-t-emerald-500">
                     <div class="flex items-start justify-between">
                         <div>
@@ -153,12 +153,11 @@
                         </div>
                     </div>
                     <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
-                        <span class="text-slate-500" id="kpiSalesCount">0 transaksi tercatat</span>
+                        <span class="text-slate-500" id="kpiSalesCount">0 transaksi</span>
                         <span class="font-bold text-emerald-600" id="kpiNetProfit">Laba: Rp 0</span>
                     </div>
                 </div>
 
-                <!-- Sisa Stok Keseluruhan -->
                 <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm border-t-4 border-t-sky-500">
                     <div class="flex items-start justify-between">
                         <div>
@@ -170,12 +169,11 @@
                         </div>
                     </div>
                     <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
-                        <span class="text-slate-500" id="kpiProductCount">0 varian bibit aktif</span>
+                        <span class="text-slate-500" id="kpiProductCount">0 varian barang</span>
                         <span class="font-semibold text-sky-700" id="kpiStockAssetValue">Aset: Rp 0</span>
                     </div>
                 </div>
 
-                <!-- Warning Stok Menipis -->
                 <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm border-t-4 border-t-rose-500">
                     <div class="flex items-start justify-between">
                         <div>
@@ -188,29 +186,28 @@
                     </div>
                     <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
                         <span class="text-slate-500">Di bawah batas minimum</span>
-                        <button onclick="switchPage('pembelian')" class="font-bold text-rose-600 hover:underline">Restock Sekarang →</button>
+                        <button onclick="switchPage('pembelian')" class="font-bold text-rose-600 hover:underline">Restock →</button>
                     </div>
                 </div>
 
-                <!-- Total Pembelian / Kulakan -->
                 <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-md border-t-4 border-t-amber-400">
                     <div class="flex items-start justify-between">
                         <div>
-                            <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Total Belanja Stok</span>
-                            <div class="mt-2 text-2xl font-extrabold font-mono text-amber-400" id="kpiTotalPurchase">Rp 0</div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Database Pelanggan & Supplier</span>
+                            <div class="mt-2 text-xl font-extrabold font-mono text-amber-400" id="kpiPartnerCount">0 Plg / 0 Sup</div>
                         </div>
                         <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
-                            <i class="fa-solid fa-truck-fast text-lg"></i>
+                            <i class="fa-solid fa-address-book text-lg"></i>
                         </div>
                     </div>
                     <div class="mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between text-xs">
-                        <span class="text-slate-400" id="kpiPurchaseCount">0 nota pembelian</span>
-                        <span class="text-emerald-400 font-semibold">Arus Stok Terpantau</span>
+                        <span class="text-slate-400" id="kpiTotalPurchase">Belanja: Rp 0</span>
+                        <span class="text-emerald-400 font-semibold">5 Tabel Aktif</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Warning Stok Menipis Banner / Alert Box (Dynamic) -->
+            <!-- Warning Stok Menipis Banner -->
             <div id="lowStockAlertSection" class="bg-rose-50 border border-rose-200 rounded-2xl p-4 sm:p-5 shadow-sm">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                     <div class="flex items-center gap-2.5">
@@ -226,175 +223,147 @@
                         + Buat Nota Pembelian
                     </button>
                 </div>
-                <div id="lowStockListGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                    <!-- Populated via JS -->
-                </div>
+                <div id="lowStockListGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
             </div>
 
-            <!-- Middle Row: Top 10 Terlaris Chart + Sisa Stok Table -->
+            <!-- Charts & Stock Status -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Top 10 Terlaris (7 cols) -->
                 <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
                     <div class="flex items-center justify-between mb-4">
                         <div>
                             <h2 class="font-display font-bold text-base sm:text-lg text-slate-900">
-                                <i class="fa-solid fa-trophy text-amber-500 mr-1.5"></i> Top 10 Produk Parfum Terlaris
+                                <i class="fa-solid fa-trophy text-amber-500 mr-1.5"></i> Top 10 Barang Parfum Terlaris
                             </h2>
-                            <p class="text-xs text-slate-500">Peringkat berdasarkan total botol terjual dari seluruh transaksi penjualan</p>
+                            <p class="text-xs text-slate-500">Peringkat berdasarkan total botol terjual</p>
                         </div>
                         <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">Top 10</span>
                     </div>
-
                     <div class="relative h-72 w-full">
                         <canvas id="top10Chart"></canvas>
                     </div>
                 </div>
 
-                <!-- Ringkasan Sisa Stok Produk (5 cols) -->
                 <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col">
                     <div class="flex items-center justify-between mb-3">
                         <div>
                             <h2 class="font-display font-bold text-base sm:text-lg text-slate-900">Status Sisa Stok Saat Ini</h2>
-                            <p class="text-xs text-slate-500">Pemantauan ketersediaan bibit tiap varian (ml)</p>
+                            <p class="text-xs text-slate-500">Ketersediaan bibit tiap varian (ml)</p>
                         </div>
-                        <button onclick="switchPage('produk')" class="text-xs font-bold text-sky-600 hover:underline">Kelola Stok →</button>
+                        <button onclick="switchPage('produk')" class="text-xs font-bold text-sky-600 hover:underline">Kelola Barang →</button>
                     </div>
-
                     <div class="overflow-y-auto max-h-72 border border-slate-200 rounded-xl">
                         <table class="w-full text-left text-xs border-collapse">
                             <thead class="bg-slate-900 text-slate-200 sticky top-0">
                                 <tr>
-                                    <th class="py-2.5 px-3">Produk Parfum</th>
+                                    <th class="py-2.5 px-3">Nama Barang</th>
                                     <th class="py-2.5 px-2.5 text-right">Sisa Stok</th>
                                     <th class="py-2.5 px-3 text-center">Status</th>
                                 </tr>
                             </thead>
-                            <tbody id="dashboardStockTableBody" class="divide-y divide-slate-100">
-                                <!-- Populated via JS -->
-                            </tbody>
+                            <tbody id="dashboardStockTableBody" class="divide-y divide-slate-100"></tbody>
                         </table>
                     </div>
                 </div>
             </div>
 
-            <!-- Analisa Potensi Produk: Tingkatkan Stok vs Kurangi Stok -->
+            <!-- Analisa Potensi Produk -->
             <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
                     <div>
                         <h2 class="font-display font-bold text-base sm:text-lg text-slate-900">
-                            <i class="fa-solid fa-brain text-indigo-600 mr-1.5"></i> Analisa Cerdas Potensi Produk (Rekomendasi Inventaris)
+                            <i class="fa-solid fa-brain text-indigo-600 mr-1.5"></i> Analisa Cerdas Potensi Barang (Rekomendasi Inventaris)
                         </h2>
-                        <p class="text-xs text-slate-500">Evaluasi otomatis berdasarkan volume ml terjual (*Sales Velocity*) dibanding sisa stok di gudang.</p>
+                        <p class="text-xs text-slate-500">Evaluasi otomatis berdasarkan volume ml terjual dibanding sisa stok di gudang.</p>
                     </div>
-                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 self-start">
-                        Auto-Analytics Engine
-                    </span>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 self-start">Auto-Analytics</span>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <!-- Kolom 1: Perlu Ditingkatkan Stoknya -->
                     <div class="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-3">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-2">
-                                <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center">
-                                    <i class="fa-solid fa-arrow-trend-up"></i>
-                                </span>
+                                <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center"><i class="fa-solid fa-arrow-trend-up"></i></span>
                                 <div>
-                                    <h3 class="font-bold text-sm text-emerald-950">Potensi Tinggi — Perlu Ditingkatkan Stok</h3>
-                                    <p class="text-[11px] text-emerald-700">Permintaan tinggi & perputaran cepat (prioritas belanja)</p>
+                                    <h3 class="font-bold text-sm text-emerald-950">Perlu Ditingkatkan Stoknya</h3>
+                                    <p class="text-[11px] text-emerald-700">Permintaan tinggi & perputaran cepat</p>
                                 </div>
                             </div>
                             <span id="increaseCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-200 text-emerald-900">0</span>
                         </div>
-                        <div id="increaseStockList" class="space-y-2.5">
-                            <!-- Populated via JS -->
-                        </div>
+                        <div id="increaseStockList" class="space-y-2.5"></div>
                     </div>
 
-                    <!-- Kolom 2: Perlu Dikurangi Stoknya -->
                     <div class="rounded-2xl border border-amber-200 bg-amber-50/40 p-4 space-y-3">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-2">
-                                <span class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center">
-                                    <i class="fa-solid fa-arrow-trend-down"></i>
-                                </span>
+                                <span class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center"><i class="fa-solid fa-arrow-trend-down"></i></span>
                                 <div>
-                                    <h3 class="font-bold text-sm text-amber-950">Perputaran Lambat — Perlu Dikurangi / Promo</h3>
-                                    <p class="text-[11px] text-amber-800">Stok menumpuk dibanding laju penjualan (hindari overstock)</p>
+                                    <h3 class="font-bold text-sm text-amber-950">Perlu Dikurangi / Promo Bundling</h3>
+                                    <p class="text-[11px] text-amber-800">Stok menumpuk dibanding laju penjualan</p>
                                 </div>
                             </div>
                             <span id="reduceCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-200 text-amber-900">0</span>
                         </div>
-                        <div id="reduceStockList" class="space-y-2.5">
-                            <!-- Populated via JS -->
-                        </div>
+                        <div id="reduceStockList" class="space-y-2.5"></div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- ===================================================================== -->
-        <!-- PAGE 2: PENJUALAN (CREATE, UPDATE, DELETE + SEARCH + KEMASAN)         -->
+        <!-- PAGE 2: TABEL PENJUALAN (RELASI KE PELANGGAN & BARANG)                -->
         <!-- ===================================================================== -->
         <section id="page-penjualan" class="hidden space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                
-                <!-- Form Input / Edit Penjualan (5 cols) -->
+                <!-- Form Penjualan -->
                 <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm h-fit">
                     <div class="flex items-center justify-between border-b border-slate-100 pb-3.5 mb-4">
                         <div class="flex items-center gap-2.5">
-                            <span id="saleFormBadge" class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center">
-                                <i class="fa-solid fa-plus"></i>
-                            </span>
+                            <span id="saleFormBadge" class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center"><i class="fa-solid fa-plus"></i></span>
                             <div>
-                                <h2 id="saleFormTitle" class="font-display font-bold text-base text-slate-900">Input Transaksi Penjualan Baru</h2>
-                                <p class="text-xs text-slate-500">Pilih kemasan 5/10/30/50ml & stok bibit (ml) otomatis terpotong</p>
+                                <h2 id="saleFormTitle" class="font-display font-bold text-base text-slate-900">Input Transaksi Penjualan</h2>
+                                <p class="text-xs text-slate-500">Terhubung ke Master Pelanggan & Master Barang</p>
                             </div>
                         </div>
-                        <button type="button" id="cancelEditSaleBtn" onclick="resetSaleForm()" class="hidden px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
-                            Batal Edit
-                        </button>
+                        <button type="button" id="cancelEditSaleBtn" onclick="resetSaleForm()" class="hidden px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Batal</button>
                     </div>
 
                     <form id="saleForm" onsubmit="handleSaveSale(event)" class="space-y-3.5 text-xs sm:text-sm">
                         <input type="hidden" id="editSaleId" value="">
 
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Tanggal *</label>
-                                <input type="date" id="saleDate" required class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <label class="block font-semibold text-slate-700 mb-1">Tanggal Transaksi *</label>
+                                <input type="date" id="saleDate" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
                             </div>
                             <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Nama Customer *</label>
-                                <input type="text" id="saleCustomer" required placeholder="Misal: Rina / Shopee" value="Pelanggan Umum" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                            </div>
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">No. Tlp / WA</label>
-                                <input type="tel" id="salePhone" placeholder="0812xxxx" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <div class="flex items-center justify-between mb-1">
+                                    <label class="font-semibold text-slate-700">Pilih Pelanggan *</label>
+                                    <button type="button" onclick="openNewCustomerModal(true)" class="text-[11px] font-bold text-emerald-600 hover:underline">+ Pelanggan Baru</button>
+                                </div>
+                                <select id="saleCustomerSelect" required onchange="onSaleCustomerChange()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white font-semibold text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
                             </div>
                         </div>
 
-                        <!-- Searchable Product Picker -->
+                        <div id="saleCustomerPhoneInfo" class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-600 flex items-center justify-between">
+                            <span>No. Tlp: <strong class="font-mono">-</strong></span>
+                            <span>Alamat: <strong>-</strong></span>
+                        </div>
+
+                        <!-- Searchable Barang Picker -->
                         <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2.5">
                             <label class="block font-bold text-slate-800">
-                                <i class="fa-solid fa-magnifying-glass text-amber-600 mr-1"></i> Cari & Pilih Bibit Parfum *
+                                <i class="fa-solid fa-magnifying-glass text-amber-600 mr-1"></i> Cari & Pilih Barang (Bibit Parfum) *
                             </label>
                             <div class="relative">
-                                <input type="text" id="saleProductSearch" oninput="filterSaleProductDropdown()" placeholder="Ketik nama aroma parfum (misal: Baccarat, Vanilla, Sauvage)..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <input type="text" id="saleProductSearch" oninput="filterSaleProductDropdown()" placeholder="Ketik nama barang / kode SKU..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
                                 <i class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
                             </div>
-
-                            <select id="saleProductSelect" required onchange="onSaleProductChange(true)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                                <!-- Populated via JS -->
-                            </select>
-
-                            <div id="saleSelectedProductInfo" class="flex items-center justify-between text-xs text-slate-600 px-1">
-                                <span>Sisa Stok Bibit: <strong class="text-slate-900">0 ml</strong></span>
-                                <span>HPP Bibit: <strong class="text-slate-900">Rp 0 / ml</strong></span>
-                            </div>
+                            <select id="saleProductSelect" required onchange="onSaleProductChange(true)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+                            <div id="saleSelectedProductInfo" class="flex items-center justify-between text-xs text-slate-600 px-1"></div>
                         </div>
 
-                        <!-- Pilihan Kemasan 5ml, 10ml, 30ml, 50ml -->
+                        <!-- Kemasan 5ml, 10ml, 30ml, 50ml -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                                 <label class="block font-semibold text-slate-700 mb-1">Pilihan Kemasan *</label>
@@ -407,7 +376,7 @@
                             </div>
                             <div>
                                 <label class="block font-semibold text-slate-700 mb-1">Takaran Bibit (ml / Botol)</label>
-                                <input type="number" id="saleBibitMlPerBottle" min="0.5" step="any" value="15" oninput="recalcSaleUnitHppAndPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold text-right focus:outline-none focus:ring-2 focus:ring-emerald-500" title="Isi bibit murni per botol (misal 1:1 = setengah volume kemasan)">
+                                <input type="number" id="saleBibitMlPerBottle" min="0.5" step="any" value="15" oninput="updateSalePreviewTotal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold text-right focus:outline-none focus:ring-2 focus:ring-emerald-500">
                             </div>
                         </div>
 
@@ -424,14 +393,13 @@
 
                         <div>
                             <label class="block font-semibold text-slate-700 mb-1">Catatan (Opsional)</label>
-                            <input type="text" id="saleNote" placeholder="Misal: Racikan 1:1, Free Tester, COD" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <input type="text" id="saleNote" placeholder="Misal: Racikan 1:1, Free Tester" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500">
                         </div>
 
-                        <!-- Live Subtotal & Per-ML HPP Breakdown Preview -->
                         <div class="p-3.5 rounded-xl bg-slate-900 text-white space-y-1.5">
                             <div class="flex items-center justify-between text-[11px] text-slate-300 border-b border-slate-800 pb-1.5">
-                                <span id="salePreviewHppDetail">HPP/btl: Rp 0 (Bibit + Botol)</span>
-                                <span id="salePreviewMlUsed" class="font-mono text-amber-300">Total Bibit: 0 ml</span>
+                                <span id="salePreviewHppDetail">HPP/btl: Rp 0</span>
+                                <span id="salePreviewMlUsed" class="font-mono text-amber-300">Potong Stok: 0 ml</span>
                             </div>
                             <div class="flex items-center justify-between pt-0.5">
                                 <div>
@@ -449,18 +417,16 @@
                     </form>
                 </div>
 
-                <!-- Riwayat & Search Transaksi Penjualan (7 cols) -->
+                <!-- Tabel Riwayat Penjualan -->
                 <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
                     <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
-                            <h2 class="font-display font-bold text-base sm:text-lg text-slate-900">Riwayat Transaksi Penjualan</h2>
-                            <p class="text-xs text-slate-500">Detail customer, no. telepon, kemasan (5/10/30/50ml) & potongan stok bibit (ml)</p>
+                            <h2 class="font-display font-bold text-base sm:text-lg text-slate-900">Tabel Transaksi Penjualan</h2>
+                            <p class="text-xs text-slate-500">Relasi otomatis ke data Pelanggan & Master Barang</p>
                         </div>
-
-                        <!-- Search Transaction & Product -->
                         <div class="relative w-full sm:w-64">
                             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                            <input type="text" id="salesHistorySearch" oninput="renderSalesTable()" placeholder="Cari parfum, customer, no HP..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            <input type="text" id="salesHistorySearch" oninput="renderSalesTable()" placeholder="Cari pelanggan, barang, no HP..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
                         </div>
                     </div>
 
@@ -469,17 +435,15 @@
                             <thead>
                                 <tr class="bg-slate-900 text-slate-200 text-xs uppercase tracking-wider">
                                     <th class="py-3 px-3">Tanggal</th>
-                                    <th class="py-3 px-3">Customer & No. Tlp</th>
-                                    <th class="py-3 px-3">Parfum & Kemasan</th>
+                                    <th class="py-3 px-3">Pelanggan</th>
+                                    <th class="py-3 px-3">Barang & Kemasan</th>
                                     <th class="py-3 px-2.5 text-center">Qty</th>
                                     <th class="py-3 px-3 text-right">Total</th>
                                     <th class="py-3 px-3 text-right">Laba</th>
                                     <th class="py-3 px-2.5 text-center">Aksi</th>
                                 </tr>
                             </thead>
-                            <tbody id="salesTableBody" class="divide-y divide-slate-200/80">
-                                <!-- Populated via JS -->
-                            </tbody>
+                            <tbody id="salesTableBody" class="divide-y divide-slate-200/80"></tbody>
                         </table>
                     </div>
 
@@ -492,20 +456,17 @@
         </section>
 
         <!-- ===================================================================== -->
-        <!-- PAGE 3: PEMBELIAN / RESTOCK STOK DARI SUPPLIER                        -->
+        <!-- PAGE 3: TABEL PEMBELIAN (RELASI KE SUPPLIER & BARANG)                 -->
         <!-- ===================================================================== -->
         <section id="page-pembelian" class="hidden space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                
-                <!-- Form Pembelian / Restock (5 cols) -->
+                <!-- Form Pembelian -->
                 <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm h-fit">
                     <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3.5 mb-4">
-                        <span class="w-8 h-8 rounded-lg bg-sky-600 text-white flex items-center justify-center">
-                            <i class="fa-solid fa-truck-ramp-box"></i>
-                        </span>
+                        <span class="w-8 h-8 rounded-lg bg-sky-600 text-white flex items-center justify-center"><i class="fa-solid fa-truck-ramp-box"></i></span>
                         <div>
                             <h2 class="font-display font-bold text-base text-slate-900">Catat Pembelian / Restock Barang</h2>
-                            <p class="text-xs text-slate-500">Menambah stok barang di gudang & memperbarui harga modal (HPP)</p>
+                            <p class="text-xs text-slate-500">Terhubung ke Master Supplier & Master Barang</p>
                         </div>
                     </div>
 
@@ -513,19 +474,20 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                                 <label class="block font-semibold text-slate-700 mb-1">Tanggal Pembelian *</label>
-                                <input type="date" id="purchaseDate" required class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                                <input type="date" id="purchaseDate" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500">
                             </div>
                             <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Nama Supplier / Toko *</label>
-                                <input type="text" id="purchaseSupplier" required placeholder="Misal: Grosir Bibit Surabaya" value="Supplier Utama" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                                <div class="flex items-center justify-between mb-1">
+                                    <label class="font-semibold text-slate-700">Pilih Supplier *</label>
+                                    <button type="button" onclick="openNewSupplierModal(true)" class="text-[11px] font-bold text-sky-600 hover:underline">+ Supplier Baru</button>
+                                </div>
+                                <select id="purchaseSupplierSelect" required class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white font-semibold text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"></select>
                             </div>
                         </div>
 
                         <div>
-                            <label class="block font-semibold text-slate-700 mb-1">Pilih Bibit Parfum yang Dibeli *</label>
-                            <select id="purchaseProductSelect" required onchange="onPurchaseProductChange()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500">
-                                <!-- Populated via JS -->
-                            </select>
+                            <label class="block font-semibold text-slate-700 mb-1">Pilih Barang (Bibit Parfum) *</label>
+                            <select id="purchaseProductSelect" required onchange="onPurchaseProductChange()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"></select>
                         </div>
 
                         <div class="grid grid-cols-2 gap-3">
@@ -556,16 +518,16 @@
                     </form>
                 </div>
 
-                <!-- Riwayat Pembelian (7 cols) -->
+                <!-- Tabel Riwayat Pembelian -->
                 <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
                     <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
-                            <h2 class="font-display font-bold text-base sm:text-lg text-slate-900">Riwayat Pembelian Stok Bibit (Kulakan)</h2>
-                            <p class="text-xs text-slate-500">Daftar bibit masuk dari supplier dalam satuan ml (hapus nota akan otomatis mengurangi stok)</p>
+                            <h2 class="font-display font-bold text-base sm:text-lg text-slate-900">Tabel Riwayat Pembelian</h2>
+                            <p class="text-xs text-slate-500">Relasi otomatis ke data Supplier & Master Barang</p>
                         </div>
                         <div class="relative w-full sm:w-60">
                             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                            <input type="text" id="purchaseHistorySearch" oninput="renderPurchasesTable()" placeholder="Cari produk / supplier..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+                            <input type="text" id="purchaseHistorySearch" oninput="renderPurchasesTable()" placeholder="Cari barang / supplier..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
                         </div>
                     </div>
 
@@ -574,16 +536,14 @@
                             <thead>
                                 <tr class="bg-slate-900 text-slate-200 text-xs uppercase tracking-wider">
                                     <th class="py-3 px-3.5">Tanggal</th>
-                                    <th class="py-3 px-3.5">Bibit Parfum & Supplier</th>
+                                    <th class="py-3 px-3.5">Barang & Supplier</th>
                                     <th class="py-3 px-2.5 text-center">Masuk (ml)</th>
                                     <th class="py-3 px-3 text-right">Harga / ml</th>
                                     <th class="py-3 px-3 text-right">Total Biaya</th>
                                     <th class="py-3 px-3 text-center">Hapus</th>
                                 </tr>
                             </thead>
-                            <tbody id="purchasesTableBody" class="divide-y divide-slate-200/80">
-                                <!-- Populated via JS -->
-                            </tbody>
+                            <tbody id="purchasesTableBody" class="divide-y divide-slate-200/80"></tbody>
                         </table>
                     </div>
                 </div>
@@ -591,34 +551,23 @@
         </section>
 
         <!-- ===================================================================== -->
-        <!-- PAGE 4: MASTER PRODUK & PENGATURAN STOK MINIMUM (PER ML)              -->
+        <!-- PAGE 4: TABEL MASTER BARANG (PRODUK)                                  -->
         <!-- ===================================================================== -->
         <section id="page-produk" class="hidden space-y-6">
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                 <div class="p-5 sm:p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                        <h2 class="font-display font-bold text-base sm:text-lg text-slate-900">Master Katalog Bibit Parfum & HPP per ML</h2>
-                        <p class="text-xs text-slate-500">Atur harga modal bibit per ml, sisa stok (ml), batas warning minimum (ml), dan harga jual tiap kemasan.</p>
+                        <h2 class="font-display font-bold text-base sm:text-lg text-slate-900">Tabel Master Barang (Bibit Parfum)</h2>
+                        <p class="text-xs text-slate-500">Kelola kode barang, kategori aroma, harga modal per ml, dan stok minimum.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2.5">
                         <div class="relative">
                             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                            <input type="text" id="productCatalogSearch" oninput="renderProductsTable()" placeholder="Cari varian parfum..." class="pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            <input type="text" id="productCatalogSearch" oninput="renderProductsTable()" placeholder="Cari barang..." class="pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
                         </div>
                         <button onclick="openNewProductModal()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-xs sm:text-sm shadow-sm flex items-center gap-1.5">
-                            <i class="fa-solid fa-plus"></i> Tambah Varian Bibit
+                            <i class="fa-solid fa-plus"></i> Tambah Barang
                         </button>
-                    </div>
-                </div>
-
-                <!-- Referensi Biaya Kemasan & Pelarut per Ukuran -->
-                <div class="px-5 py-3 bg-amber-50/70 border-b border-amber-200/70 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-700">
-                    <span class="font-bold text-amber-900"><i class="fa-solid fa-sliders mr-1"></i> Acuan Biaya Kemasan & Pelarut Otomatis:</span>
-                    <div class="flex flex-wrap gap-3 font-mono text-[11px]">
-                        <span class="bg-white px-2.5 py-1 rounded-lg border border-amber-200"><strong>5ml:</strong> Botol+Pack Rp 2.000 | Jual Rp 12.000</span>
-                        <span class="bg-white px-2.5 py-1 rounded-lg border border-amber-200"><strong>10ml:</strong> Botol+Pelarut Rp 2.600 | Jual Rp 16.000</span>
-                        <span class="bg-white px-2.5 py-1 rounded-lg border border-amber-200"><strong>30ml:</strong> Botol+Pelarut Rp 4.500 | Jual Rp 28.000</span>
-                        <span class="bg-white px-2.5 py-1 rounded-lg border border-amber-200"><strong>50ml:</strong> Botol+Pelarut Rp 6.200 | Jual Rp 42.000</span>
                     </div>
                 </div>
 
@@ -627,19 +576,97 @@
                         <thead>
                             <tr class="bg-slate-900 text-slate-200 text-xs uppercase tracking-wider">
                                 <th class="py-3 px-4">Kode</th>
-                                <th class="py-3 px-4">Nama Bibit Parfum</th>
-                                <th class="py-3 px-3">Kategori Aroma</th>
-                                <th class="py-3 px-3 text-right">HPP Bibit / ml</th>
+                                <th class="py-3 px-4">Nama Barang</th>
+                                <th class="py-3 px-3">Kategori</th>
+                                <th class="py-3 px-3 text-right">HPP / ml</th>
                                 <th class="py-3 px-3 text-right">HPP / 100ml</th>
-                                <th class="py-3 px-3 text-center">Sisa Stok (ml)</th>
-                                <th class="py-3 px-3 text-center">Min Warning (ml)</th>
-                                <th class="py-3 px-3 text-center">Terjual (Btl / ml)</th>
+                                <th class="py-3 px-3 text-center">Sisa Stok</th>
+                                <th class="py-3 px-3 text-center">Min Warning</th>
+                                <th class="py-3 px-3 text-center">Terjual</th>
                                 <th class="py-3 px-3 text-center">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody id="productsTableBody" class="divide-y divide-slate-200/80">
-                            <!-- Populated via JS -->
-                        </tbody>
+                        <tbody id="productsTableBody" class="divide-y divide-slate-200/80"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- PAGE 5: TABEL MASTER PELANGGAN (CUSTOMERS)                            -->
+        <!-- ===================================================================== -->
+        <section id="page-pelanggan" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-5 sm:p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="font-display font-bold text-base sm:text-lg text-slate-900">Tabel Master Pelanggan (Customers)</h2>
+                        <p class="text-xs text-slate-500">Database pembeli eceran, pelanggan tetap, maupun reseller toko Anda.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                            <input type="text" id="customerSearchInput" oninput="renderCustomersTable()" placeholder="Cari nama / no HP pelanggan..." class="pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <button onclick="openNewCustomerModal(false)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center gap-1.5">
+                            <i class="fa-solid fa-user-plus"></i> Tambah Pelanggan
+                        </button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-900 text-slate-200 text-xs uppercase tracking-wider">
+                                <th class="py-3 px-4">Kode</th>
+                                <th class="py-3 px-4">Nama Pelanggan</th>
+                                <th class="py-3 px-3">No. Telepon / WA</th>
+                                <th class="py-3 px-3">Alamat / Channel</th>
+                                <th class="py-3 px-3 text-center">Total Order</th>
+                                <th class="py-3 px-3 text-right">Total Belanja</th>
+                                <th class="py-3 px-3 text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customersTableBody" class="divide-y divide-slate-200/80"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- PAGE 6: TABEL MASTER SUPPLIER                                         -->
+        <!-- ===================================================================== -->
+        <section id="page-supplier" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-5 sm:p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="font-display font-bold text-base sm:text-lg text-slate-900">Tabel Master Supplier (Pemasok Bibit & Botol)</h2>
+                        <p class="text-xs text-slate-500">Database grosir bibit parfum, distributor botol kaca, dan pelarut absolut.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                            <input type="text" id="supplierSearchInput" oninput="renderSuppliersTable()" placeholder="Cari nama / kontak supplier..." class="pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        </div>
+                        <button onclick="openNewSupplierModal(false)" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i> Tambah Supplier
+                        </button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-900 text-slate-200 text-xs uppercase tracking-wider">
+                                <th class="py-3 px-4">Kode</th>
+                                <th class="py-3 px-4">Nama Supplier</th>
+                                <th class="py-3 px-3">No. Telepon / WA</th>
+                                <th class="py-3 px-3">Alamat / Kota</th>
+                                <th class="py-3 px-3 text-center">Nota Restock</th>
+                                <th class="py-3 px-3 text-right">Total Kulakan</th>
+                                <th class="py-3 px-3 text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="suppliersTableBody" class="divide-y divide-slate-200/80"></tbody>
                     </table>
                 </div>
             </div>
@@ -652,33 +679,29 @@
         <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
             <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
-                        <i class="fa-solid fa-database"></i>
-                    </div>
+                    <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-database"></i></div>
                     <div>
                         <h3 class="font-display font-bold text-base">Konfigurasi Database Cloud Supabase</h3>
-                        <p class="text-[11px] text-slate-400">Simpan otomatis ke PostgreSQL Cloud agar bisa diakses lintas perangkat</p>
+                        <p class="text-[11px] text-slate-400">Sinkronisasi 5 tabel: customers, suppliers, products, sales, purchases</p>
                     </div>
                 </div>
                 <button onclick="closeSupabaseModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <form onsubmit="handleConnectSupabase(event)" class="p-5 space-y-4 text-xs sm:text-sm">
                 <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1">
-                    <p class="font-bold"><i class="fa-solid fa-circle-info mr-1"></i> Cara Mendapatkan Kredensial:</p>
-                    <p>Buka Dashboard <strong>Supabase</strong> $\rightarrow$ <strong>Project Settings</strong> $\rightarrow$ <strong>API</strong>, lalu salin <em>Project URL</em> dan <em>anon public key</em> di bawah ini.</p>
+                    <p class="font-bold"><i class="fa-solid fa-circle-info mr-1"></i> Pastikan 5 Tabel Sudah Dibuat & Di-Expose:</p>
+                    <p>Jalankan SQL 5 tabel (<code>customers</code>, <code>suppliers</code>, <code>products</code>, <code>sales</code>, <code>purchases</code>) lalu aktifkan di <strong>Data API $\rightarrow$ Settings $\rightarrow$ Exposed tables</strong>.</p>
                 </div>
                 <div>
                     <label class="block font-semibold text-slate-700 mb-1">Supabase Project URL *</label>
-                    <input type="url" id="sbUrlInput" required placeholder="https://xxxxxxxxxxxx.supabase.co" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <input type="url" id="sbUrlInput" required placeholder="https://ayopoeomdqtnkumwbgrg.supabase.co" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
                 </div>
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Supabase Anon Public Key *</label>
+                    <label class="block font-semibold text-slate-700 mb-1">Supabase Anon Public Key (Legacy JWT eyJhbGci...) *</label>
                     <textarea id="sbKeyInput" rows="3" required placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
                 </div>
                 <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                    <button type="button" id="btnDisconnectSupabase" onclick="disconnectSupabase()" class="hidden px-3 py-2 rounded-xl text-rose-600 hover:bg-rose-50 text-xs font-bold">
-                        Putuskan Koneksi
-                    </button>
+                    <button type="button" id="btnDisconnectSupabase" onclick="disconnectSupabase()" class="hidden px-3 py-2 rounded-xl text-rose-600 hover:bg-rose-50 text-xs font-bold">Putuskan Koneksi</button>
                     <div class="flex items-center gap-2 ml-auto">
                         <button type="button" onclick="closeSupabaseModal()" class="px-4 py-2 rounded-xl text-slate-600 hover:bg-slate-100 font-semibold">Batal</button>
                         <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow flex items-center gap-1.5">
@@ -691,11 +714,11 @@
         </div>
     </div>
 
-    <!-- Modal: Tambah / Edit Produk Baru (Berbasis ML) -->
+    <!-- Modal: Tambah / Edit Barang -->
     <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
         <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
             <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
-                <h3 id="productModalTitle" class="font-display font-bold text-base">Tambah Varian Bibit Parfum</h3>
+                <h3 id="productModalTitle" class="font-display font-bold text-base">Tambah Data Barang</h3>
                 <button onclick="closeProductModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <form id="productForm" onsubmit="handleSaveProduct(event)" class="p-5 space-y-4 text-xs sm:text-sm">
@@ -706,7 +729,7 @@
                         <input type="text" id="prodSku" required placeholder="PRF-013" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono uppercase">
                     </div>
                     <div class="col-span-2">
-                        <label class="block font-semibold text-slate-700 mb-1">Nama Varian Bibit Parfum *</label>
+                        <label class="block font-semibold text-slate-700 mb-1">Nama Barang (Bibit Parfum) *</label>
                         <input type="text" id="prodName" required placeholder="Misal: YSL Libre (Inspired)" class="w-full px-3 py-2 rounded-xl border border-slate-300">
                     </div>
                 </div>
@@ -742,7 +765,79 @@
                 </div>
                 <div class="pt-3 border-t border-slate-200 flex justify-end gap-2">
                     <button type="button" onclick="closeProductModal()" class="px-4 py-2 rounded-xl text-slate-600 hover:bg-slate-100 font-semibold">Batal</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold shadow">Simpan Produk</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold shadow">Simpan Barang</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Tambah / Edit Pelanggan -->
+    <div id="customerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+                <h3 id="customerModalTitle" class="font-display font-bold text-base">Tambah Data Pelanggan</h3>
+                <button onclick="closeCustomerModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="handleSaveCustomer(event)" class="p-5 space-y-4 text-xs sm:text-sm">
+                <input type="hidden" id="editCustomerId" value="">
+                <input type="hidden" id="customerFromSaleFlag" value="0">
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Kode *</label>
+                        <input type="text" id="custCode" required placeholder="PLG-001" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono uppercase">
+                    </div>
+                    <div class="col-span-2">
+                        <label class="block font-semibold text-slate-700 mb-1">Nama Pelanggan *</label>
+                        <input type="text" id="custName" required placeholder="Misal: Rina Safitri" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">No. Telepon / WhatsApp</label>
+                    <input type="tel" id="custPhone" placeholder="0812xxxxxxxx" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono">
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Alamat / Keterangan Channel</label>
+                    <input type="text" id="custAddress" placeholder="Misal: Kediri / Pembeli Shopee" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                </div>
+                <div class="pt-3 border-t border-slate-200 flex justify-end gap-2">
+                    <button type="button" onclick="closeCustomerModal()" class="px-4 py-2 rounded-xl text-slate-600 hover:bg-slate-100 font-semibold">Batal</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow">Simpan Pelanggan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Tambah / Edit Supplier -->
+    <div id="supplierModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+                <h3 id="supplierModalTitle" class="font-display font-bold text-base">Tambah Data Supplier</h3>
+                <button onclick="closeSupplierModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="handleSaveSupplier(event)" class="p-5 space-y-4 text-xs sm:text-sm">
+                <input type="hidden" id="editSupplierId" value="">
+                <input type="hidden" id="supplierFromPurchaseFlag" value="0">
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Kode *</label>
+                        <input type="text" id="supCode" required placeholder="SUP-001" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono uppercase">
+                    </div>
+                    <div class="col-span-2">
+                        <label class="block font-semibold text-slate-700 mb-1">Nama Supplier *</label>
+                        <input type="text" id="supName" required placeholder="Misal: Grosir Bibit Surabaya" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">No. Telepon / WhatsApp</label>
+                    <input type="tel" id="supPhone" placeholder="0813xxxxxxxx" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono">
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Alamat / Kota Supplier</label>
+                    <input type="text" id="supAddress" placeholder="Misal: Surabaya / Jakarta Barat" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                </div>
+                <div class="pt-3 border-t border-slate-200 flex justify-end gap-2">
+                    <button type="button" onclick="closeSupplierModal()" class="px-4 py-2 rounded-xl text-slate-600 hover:bg-slate-100 font-semibold">Batal</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold shadow">Simpan Supplier</button>
                 </div>
             </form>
         </div>
@@ -752,9 +847,7 @@
     <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-4">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-trash-can"></i>
-                </div>
+                <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-trash-can"></i></div>
                 <div>
                     <h4 class="font-bold text-slate-900 text-base">Konfirmasi Hapus Data</h4>
                     <p id="confirmMessage" class="text-xs text-slate-600 mt-0.5">Apakah Anda yakin ingin menghapus data ini?</p>
@@ -777,12 +870,10 @@
 
     <script>
         // =========================================================================
-        // 1. IN-MEMORY STATE & KONFIGURASI KEMASAN (5ml, 10ml, 30ml, 50ml)
+        // 1. STATE 5 TABEL RELASIONAL: PELANGGAN, SUPPLIER, BARANG, PENJUALAN, PEMBELIAN
         // =========================================================================
         const todayStr = new Date().toISOString().split('T')[0];
 
-        // Opsional: Anda dapat menempelkan kredensial default Supabase Anda langsung di sini
-        // jika ingin aplikasi langsung terhubung otomatis tanpa mengisi modal di browser:
         const DEFAULT_SUPABASE_URL = '';
         const DEFAULT_SUPABASE_ANON_KEY = '';
 
@@ -796,6 +887,23 @@
             50: { label: '50 ml', defaultBibitMl: 25, extraCost: 6200, defaultSellPrice: 42000 }
         };
 
+        // 1. Tabel Pelanggan
+        let customers = [
+            { id: 'c1', code: 'PLG-001', name: 'Pelanggan Umum (Walk-In)', phone: '-', address: 'Toko Offline' },
+            { id: 'c2', code: 'PLG-002', name: 'Rina Safitri (Shopee)', phone: '081234567890', address: 'Kediri Kota' },
+            { id: 'c3', code: 'PLG-003', name: 'Dinda Ayu (Shopee)', phone: '085711223344', address: 'Surabaya' },
+            { id: 'c4', code: 'PLG-004', name: 'Fajar Pratama', phone: '082199887766', address: 'Pare, Kediri' },
+            { id: 'c5', code: 'PLG-005', name: 'Maya Kartika (Reseller)', phone: '081355667788', address: 'Nganjuk' }
+        ];
+
+        // 2. Tabel Supplier
+        let suppliers = [
+            { id: 'sup1', code: 'SUP-001', name: 'Grosir Bibit Parfum Surabaya', phone: '081299887700', address: 'Pasar Atom, Surabaya' },
+            { id: 'sup2', code: 'SUP-002', name: 'Distributor Bibit Timur Tengah', phone: '085611220099', address: 'Ampel, Surabaya' },
+            { id: 'sup3', code: 'SUP-003', name: 'Juragan Botol & Pelarut Kediri', phone: '081344550011', address: 'Kediri' }
+        ];
+
+        // 3. Tabel Barang
         let products = [
             { id: 'p1', sku: 'PRF-001', name: 'Baccarat Rouge 540 (Inspired)', category: 'Fruity & Floral', costPerMl: 550, stock: 75, minStock: 100 },
             { id: 'p2', sku: 'PRF-002', name: 'Vanilla Susu / Lace', category: 'Sweet Vanilla & Gourmand', costPerMl: 420, stock: 60, minStock: 100 },
@@ -811,31 +919,26 @@
             { id: 'p12', sku: 'PRF-012', name: 'Dunhill Blue Classic', category: 'Fresh Citrus & Woody', costPerMl: 420, stock: 380, minStock: 80 }
         ];
 
+        // 4. Tabel Penjualan
         let sales = [
-            { id: 's1', date: todayStr, customer: 'Rina Safitri (Shopee)', phone: '081234567890', productId: 'p1', packagingMl: 30, bibitMlPerBottle: 15, qty: 14, unitPrice: 28000, unitCost: (15 * 550) + 4500, note: 'Order bundling 30ml' },
-            { id: 's2', date: todayStr, customer: 'Dinda Ayu (Shopee)', phone: '085711223344', productId: 'p2', packagingMl: 30, bibitMlPerBottle: 15, qty: 12, unitPrice: 25000, unitCost: (15 * 420) + 4500, note: 'Varian terlaris' },
-            { id: 's3', date: todayStr, customer: 'Fajar Pratama', phone: '082199887766', productId: 'p5', packagingMl: 50, bibitMlPerBottle: 25, qty: 8, unitPrice: 42000, unitCost: (25 * 520) + 6200, note: 'Botol 50ml pria' },
-            { id: 's4', date: todayStr, customer: 'Maya Kartika', phone: '081355667788', productId: 'p3', packagingMl: 30, bibitMlPerBottle: 15, qty: 10, unitPrice: 28000, unitCost: (15 * 480) + 4500, note: 'Repeat order' },
-            { id: 's5', date: todayStr, customer: 'Nabila Putri', phone: '087844332211', productId: 'p4', packagingMl: 10, bibitMlPerBottle: 5, qty: 15, unitPrice: 16000, unitCost: (5 * 500) + 2600, note: 'Paket tester 10ml' },
-            { id: 's6', date: todayStr, customer: 'Putri Wulandari', phone: '089612349876', productId: 'p6', packagingMl: 30, bibitMlPerBottle: 15, qty: 9, unitPrice: 28000, unitCost: (15 * 500) + 4500, note: 'Promo 11.11' },
-            { id: 's7', date: todayStr, customer: 'Clara Wijaya', phone: '081288990011', productId: 'p7', packagingMl: 30, bibitMlPerBottle: 15, qty: 8, unitPrice: 30000, unitCost: (15 * 550) + 4500, note: '' },
-            { id: 's8', date: todayStr, customer: 'Kevin Hartono', phone: '082233445566', productId: 'p8', packagingMl: 50, bibitMlPerBottle: 25, qty: 5, unitPrice: 48000, unitCost: (25 * 650) + 6200, note: 'Extrait 50ml' },
-            { id: 's9', date: todayStr, customer: 'Reza Pahlevi', phone: '085677889900', productId: 'p9', packagingMl: 30, bibitMlPerBottle: 15, qty: 6, unitPrice: 29000, unitCost: (15 * 520) + 4500, note: '' },
-            { id: 's10', date: todayStr, customer: 'Siti Aminah', phone: '081900112233', productId: 'p10', packagingMl: 10, bibitMlPerBottle: 5, qty: 7, unitPrice: 16000, unitCost: (5 * 400) + 2600, note: '' },
-            { id: 's11', date: todayStr, customer: 'Ustadz Ahmad', phone: '081344556677', productId: 'p11', packagingMl: 5, bibitMlPerBottle: 5, qty: 4, unitPrice: 12000, unitCost: (5 * 550) + 2000, note: 'Roll-on 5ml non-alkohol' },
-            { id: 's12', date: todayStr, customer: 'Budi Santoso', phone: '085211009988', productId: 'p12', packagingMl: 30, bibitMlPerBottle: 15, qty: 2, unitPrice: 26000, unitCost: (15 * 420) + 4500, note: '' }
+            { id: 's1', date: todayStr, customerId: 'c2', productId: 'p1', packagingMl: 30, bibitMlPerBottle: 15, qty: 14, unitPrice: 28000, unitCost: (15 * 550) + 4500, note: 'Order bundling 30ml' },
+            { id: 's2', date: todayStr, customerId: 'c3', productId: 'p2', packagingMl: 30, bibitMlPerBottle: 15, qty: 12, unitPrice: 25000, unitCost: (15 * 420) + 4500, note: 'Varian terlaris' },
+            { id: 's3', date: todayStr, customerId: 'c4', productId: 'p5', packagingMl: 50, bibitMlPerBottle: 25, qty: 8, unitPrice: 42000, unitCost: (25 * 520) + 6200, note: 'Botol 50ml pria' },
+            { id: 's4', date: todayStr, customerId: 'c5', productId: 'p3', packagingMl: 30, bibitMlPerBottle: 15, qty: 10, unitPrice: 28000, unitCost: (15 * 480) + 4500, note: 'Repeat order reseller' },
+            { id: 's5', date: todayStr, customerId: 'c1', productId: 'p4', packagingMl: 10, bibitMlPerBottle: 5, qty: 15, unitPrice: 16000, unitCost: (5 * 500) + 2600, note: 'Paket tester 10ml' }
         ];
 
+        // 5. Tabel Pembelian
         let purchases = [
-            { id: 'b1', date: todayStr, supplier: 'Grosir Bibit Parfum Surabaya', productId: 'p1', qty: 285, unitCost: 550, note: 'Stok awal kaleng segel' },
-            { id: 'b2', date: todayStr, supplier: 'Grosir Bibit Parfum Surabaya', productId: 'p2', qty: 240, unitCost: 420, note: 'Stok awal kaleng segel' },
-            { id: 'b3', date: todayStr, supplier: 'Grosir Bibit Timur Tengah', productId: 'p11', qty: 360, unitCost: 550, note: 'Bibit murni ibadah' }
+            { id: 'b1', date: todayStr, supplierId: 'sup1', productId: 'p1', qty: 285, unitCost: 550, note: 'Stok awal kaleng segel' },
+            { id: 'b2', date: todayStr, supplierId: 'sup1', productId: 'p2', qty: 240, unitCost: 420, note: 'Stok awal kaleng segel' },
+            { id: 'b3', date: todayStr, supplierId: 'sup2', productId: 'p11', qty: 360, unitCost: 550, note: 'Bibit murni ibadah' }
         ];
 
         let top10ChartInstance = null;
 
         // =========================================================================
-        // 2. SUPABASE CLOUD SYNC ENGINE (CRUD REAL-TIME KE POSTGRESQL)
+        // 2. SUPABASE CLOUD SYNC (5 TABEL RELASIONAL)
         // =========================================================================
         function openSupabaseModal() {
             document.getElementById('sbUrlInput').value = sbConfig.url || '';
@@ -859,7 +962,6 @@
             event.preventDefault();
             const rawUrl = document.getElementById('sbUrlInput').value.trim();
             const rawKey = document.getElementById('sbKeyInput').value.trim();
-            // Bersihkan garis miring atau /rest/v1/ di ujung URL secara otomatis
             const cleanUrl = rawUrl.replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
             if (!cleanUrl || !rawKey) return;
 
@@ -870,110 +972,89 @@
         async function initSupabaseConnection(url, key, seedIfEmpty = false) {
             try {
                 if (typeof window.supabase === 'undefined') {
-                    showToast('SDK Supabase gagal dimuat. Periksa koneksi internet Anda.');
+                    showToast('SDK Supabase gagal dimuat.');
                     return;
                 }
                 supabaseClient = window.supabase.createClient(url, key);
                 sbConfig = { url, key };
 
-                // Test query ke tabel products
-                const { data: dbProducts, error: errProd } = await supabaseClient
-                    .from('products')
-                    .select('*')
-                    .order('sku', { ascending: true });
-                if (errProd) {
-                    throw new Error(`Tabel products: ${errProd.message || errProd.code}`);
-                }
+                // Cek ke-5 tabel
+                const { data: dbProd, error: eProd } = await supabaseClient.from('products').select('*').order('sku', { ascending: true });
+                if (eProd) throw new Error(`Tabel products: ${eProd.message}`);
 
-                if (dbProducts.length === 0 && seedIfEmpty) {
+                const { data: dbCust, error: eCust } = await supabaseClient.from('customers').select('*').order('code', { ascending: true });
+                if (eCust) throw new Error(`Tabel customers: ${eCust.message}`);
+
+                const { data: dbSup, error: eSup } = await supabaseClient.from('suppliers').select('*').order('code', { ascending: true });
+                if (eSup) throw new Error(`Tabel suppliers: ${eSup.message}`);
+
+                if (dbProd.length === 0 && dbCust.length === 0 && seedIfEmpty) {
                     await syncAllInitialDataToSupabase();
-                } else if (dbProducts.length > 0) {
-                    products = dbProducts.map(r => ({
-                        id: r.id,
-                        sku: r.sku,
-                        name: r.name,
-                        category: r.category,
-                        costPerMl: Number(r.cost_per_ml) || 0,
-                        stock: Number(r.stock) || 0,
-                        minStock: Number(r.min_stock) || 50
-                    }));
-
-                    const { data: dbSales, error: errSales } = await supabaseClient
-                        .from('sales')
-                        .select('*')
-                        .order('created_at', { ascending: false });
-                    if (errSales) throw new Error(`Tabel sales: ${errSales.message}`);
-                    if (dbSales) {
-                        sales = dbSales.map(r => ({
-                            id: r.id,
-                            date: r.date,
-                            customer: r.customer,
-                            phone: r.phone || '',
-                            productId: r.product_id,
-                            packagingMl: Number(r.packaging_ml) || 30,
-                            bibitMlPerBottle: Number(r.bibit_ml_per_bottle) || 15,
-                            qty: Number(r.qty) || 1,
-                            unitPrice: Number(r.unit_price) || 0,
-                            unitCost: Number(r.unit_cost) || 0,
-                            note: r.note || ''
+                } else {
+                    if (dbCust.length > 0) customers = dbCust;
+                    if (dbSup.length > 0) suppliers = dbSup;
+                    if (dbProd.length > 0) {
+                        products = dbProd.map(r => ({
+                            id: r.id, sku: r.sku, name: r.name, category: r.category,
+                            costPerMl: Number(r.cost_per_ml) || 0,
+                            stock: Number(r.stock) || 0,
+                            minStock: Number(r.min_stock) || 50
                         }));
                     }
 
-                    const { data: dbPurchases, error: errBuy } = await supabaseClient
-                        .from('purchases')
-                        .select('*')
-                        .order('created_at', { ascending: false });
-                    if (errBuy) throw new Error(`Tabel purchases: ${errBuy.message}`);
-                    if (dbPurchases) {
-                        purchases = dbPurchases.map(r => ({
-                            id: r.id,
-                            date: r.date,
-                            supplier: r.supplier,
-                            productId: r.product_id,
-                            qty: Number(r.qty) || 0,
-                            unitCost: Number(r.unit_cost) || 0,
-                            note: r.note || ''
+                    const { data: dbSales, error: eSales } = await supabaseClient.from('sales').select('*').order('created_at', { ascending: false });
+                    if (eSales) throw new Error(`Tabel sales: ${eSales.message}`);
+                    if (dbSales && dbSales.length > 0) {
+                        sales = dbSales.map(r => ({
+                            id: r.id, date: r.date, customerId: r.customer_id || 'c1',
+                            productId: r.product_id, packagingMl: Number(r.packaging_ml) || 30,
+                            bibitMlPerBottle: Number(r.bibit_ml_per_bottle) || 15,
+                            qty: Number(r.qty) || 1, unitPrice: Number(r.unit_price) || 0,
+                            unitCost: Number(r.unit_cost) || 0, note: r.note || ''
+                        }));
+                    }
+
+                    const { data: dbBuy, error: eBuy } = await supabaseClient.from('purchases').select('*').order('created_at', { ascending: false });
+                    if (eBuy) throw new Error(`Tabel purchases: ${eBuy.message}`);
+                    if (dbBuy && dbBuy.length > 0) {
+                        purchases = dbBuy.map(r => ({
+                            id: r.id, date: r.date, supplierId: r.supplier_id || 'sup1',
+                            productId: r.product_id, qty: Number(r.qty) || 0,
+                            unitCost: Number(r.unit_cost) || 0, note: r.note || ''
                         }));
                     }
                 }
 
                 document.getElementById('dbStatusBadge').className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/50';
-                document.getElementById('dbStatusBadge').innerHTML = `<i class="fa-solid fa-cloud-check mr-1"></i> Cloud Supabase Aktif`;
+                document.getElementById('dbStatusBadge').innerHTML = `<i class="fa-solid fa-cloud-check mr-1"></i> Cloud 5 Tabel Aktif`;
                 document.getElementById('supabaseBtnLabel').textContent = 'Supabase Terhubung';
                 refreshAllViews();
-                showToast('Berhasil terhubung ke Cloud Supabase! Seluruh data tersinkronisasi.');
+                showToast('Terhubung ke Cloud Supabase (5 Tabel Relasional Aktif)!');
             } catch (err) {
-                console.error('Supabase Error:', err);
+                console.error(err);
                 supabaseClient = null;
-                const detailMsg = err && err.message ? err.message : 'Pastikan URL, Anon Key & SQL tabel sudah dibuat.';
-                showToast(`Gagal Supabase: ${detailMsg}`);
+                showToast(`Gagal Supabase: ${err.message}`);
             }
         }
 
         async function syncAllInitialDataToSupabase() {
             if (!supabaseClient) return;
-            const prodRows = products.map(p => ({
+            await supabaseClient.from('customers').upsert(customers);
+            await supabaseClient.from('suppliers').upsert(suppliers);
+            await supabaseClient.from('products').upsert(products.map(p => ({
                 id: p.id, sku: p.sku, name: p.name, category: p.category,
                 cost_per_ml: p.costPerMl, stock: p.stock, min_stock: p.minStock
-            }));
-            const { error: e1 } = await supabaseClient.from('products').upsert(prodRows);
-            if (e1) throw new Error(`Upload products gagal: ${e1.message}`);
-
-            const saleRows = sales.map(s => ({
-                id: s.id, date: s.date, customer: s.customer, phone: s.phone,
+            })));
+            await supabaseClient.from('sales').upsert(sales.map(s => ({
+                id: s.id, date: s.date, customer_id: s.customerId,
                 product_id: s.productId, packaging_ml: s.packagingMl,
                 bibit_ml_per_bottle: s.bibitMlPerBottle, qty: s.qty,
                 unit_price: s.unitPrice, unit_cost: s.unitCost, note: s.note
-            }));
-            const { error: e2 } = await supabaseClient.from('sales').upsert(saleRows);
-            if (e2) throw new Error(`Upload sales gagal: ${e2.message}`);
-
-            const buyRows = purchases.map(b => ({
-                id: b.id, date: b.date, supplier: b.supplier, product_id: b.productId,
+            })));
+            await supabaseClient.from('purchases').upsert(purchases.map(b => ({
+                id: b.id, date: b.date, supplier_id: b.supplierId, product_id: b.productId,
                 qty: b.qty, unit_cost: b.unitCost, note: b.note
-            }));
-            const { error: e3 } = await supabaseClient.from('purchases').upsert(buyRows);
-            if (e3) throw new Error(`Upload purchases gagal: ${e3.message}`);
+            })));
         }
 
         function disconnectSupabase() {
@@ -982,10 +1063,14 @@
             document.getElementById('dbStatusBadge').innerHTML = `<i class="fa-solid fa-hard-drive mr-1"></i> Mode Lokal PC`;
             document.getElementById('supabaseBtnLabel').textContent = 'Koneksi Supabase';
             closeSupabaseModal();
-            showToast('Koneksi cloud Supabase diputus. Kembali ke mode lokal PC.');
+            showToast('Koneksi cloud diputus.');
         }
 
-        // Helper Cloud Push Operations
+        // Cloud CRUD Helpers
+        async function sbUpsertCustomer(c) { if (supabaseClient) await supabaseClient.from('customers').upsert(c); }
+        async function sbDeleteCustomer(id) { if (supabaseClient) await supabaseClient.from('customers').delete().eq('id', id); }
+        async function sbUpsertSupplier(s) { if (supabaseClient) await supabaseClient.from('suppliers').upsert(s); }
+        async function sbDeleteSupplier(id) { if (supabaseClient) await supabaseClient.from('suppliers').delete().eq('id', id); }
         async function sbUpsertProduct(p) {
             if (!supabaseClient) return;
             await supabaseClient.from('products').upsert({
@@ -993,67 +1078,47 @@
                 cost_per_ml: p.costPerMl, stock: p.stock, min_stock: p.minStock
             });
         }
-        async function sbDeleteProduct(id) {
-            if (!supabaseClient) return;
-            await supabaseClient.from('products').delete().eq('id', id);
-        }
+        async function sbDeleteProduct(id) { if (supabaseClient) await supabaseClient.from('products').delete().eq('id', id); }
         async function sbUpsertSale(s) {
             if (!supabaseClient) return;
             await supabaseClient.from('sales').upsert({
-                id: s.id, date: s.date, customer: s.customer, phone: s.phone,
+                id: s.id, date: s.date, customer_id: s.customerId,
                 product_id: s.productId, packaging_ml: s.packagingMl,
                 bibit_ml_per_bottle: s.bibitMlPerBottle, qty: s.qty,
                 unit_price: s.unitPrice, unit_cost: s.unitCost, note: s.note
             });
         }
-        async function sbDeleteSale(id) {
-            if (!supabaseClient) return;
-            await supabaseClient.from('sales').delete().eq('id', id);
-        }
+        async function sbDeleteSale(id) { if (supabaseClient) await supabaseClient.from('sales').delete().eq('id', id); }
         async function sbInsertPurchase(b) {
             if (!supabaseClient) return;
             await supabaseClient.from('purchases').upsert({
-                id: b.id, date: b.date, supplier: b.supplier, product_id: b.productId,
+                id: b.id, date: b.date, supplier_id: b.supplierId, product_id: b.productId,
                 qty: b.qty, unit_cost: b.unitCost, note: b.note
             });
         }
-        async function sbDeletePurchase(id) {
-            if (!supabaseClient) return;
-            await supabaseClient.from('purchases').delete().eq('id', id);
-        }
+        async function sbDeletePurchase(id) { if (supabaseClient) await supabaseClient.from('purchases').delete().eq('id', id); }
 
         // =========================================================================
-        // 3. FORMATTERS & HELPERS
+        // 3. HELPERS
         // =========================================================================
-        function formatRp(num) {
-            return 'Rp ' + Math.round(num || 0).toLocaleString('id-ID');
-        }
-
-        function getProductById(id) {
-            return products.find(p => p.id === id);
-        }
+        function formatRp(num) { return 'Rp ' + Math.round(num || 0).toLocaleString('id-ID'); }
+        function getProductById(id) { return products.find(p => p.id === id); }
+        function getCustomerById(id) { return customers.find(c => c.id === id); }
+        function getSupplierById(id) { return suppliers.find(s => s.id === id); }
 
         function getProductSoldStats(productId) {
-            return sales
-                .filter(s => s.productId === productId)
-                .reduce((acc, s) => {
-                    const bottles = Number(s.qty) || 0;
-                    const mlUsed = bottles * (Number(s.bibitMlPerBottle) || 0);
-                    acc.bottles += bottles;
-                    acc.ml += mlUsed;
-                    return acc;
-                }, { bottles: 0, ml: 0 });
+            return sales.filter(s => s.productId === productId).reduce((acc, s) => {
+                acc.bottles += Number(s.qty) || 0;
+                acc.ml += (Number(s.qty) || 0) * (Number(s.bibitMlPerBottle) || 0);
+                return acc;
+            }, { bottles: 0, ml: 0 });
         }
 
         function calculateBottleHpp(product, packagingMl, bibitMlPerBottle) {
             const pkg = packagingConfigs[packagingMl] || packagingConfigs[30];
             const costPerMl = product ? (Number(product.costPerMl) || 0) : 0;
             const bibitCost = (Number(bibitMlPerBottle) || 0) * costPerMl;
-            return {
-                bibitCost,
-                extraCost: pkg.extraCost,
-                totalUnitHpp: bibitCost + pkg.extraCost
-            };
+            return { bibitCost, extraCost: pkg.extraCost, totalUnitHpp: bibitCost + pkg.extraCost };
         }
 
         function showToast(msg) {
@@ -1087,18 +1152,18 @@
         });
 
         // =========================================================================
-        // 4. NAVIGATION & MASTER REFRESH PIPELINE
+        // 4. NAVIGATION & REFRESH
         // =========================================================================
         function switchPage(pageId) {
-            ['dashboard', 'penjualan', 'pembelian', 'produk'].forEach(id => {
+            ['dashboard', 'penjualan', 'pembelian', 'produk', 'pelanggan', 'supplier'].forEach(id => {
                 const pageEl = document.getElementById(`page-${id}`);
                 const navEl = document.getElementById(`nav-${id}`);
                 if (id === pageId) {
                     pageEl.classList.remove('hidden');
-                    navEl.className = 'nav-btn-active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2';
+                    navEl.className = 'nav-btn-active px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5';
                 } else {
                     pageEl.classList.add('hidden');
-                    navEl.className = 'nav-btn-inactive px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2';
+                    navEl.className = 'nav-btn-inactive px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5';
                 }
             });
             refreshAllViews();
@@ -1106,19 +1171,22 @@
 
         function refreshAllViews() {
             renderDashboard();
+            populateSaleCustomerDropdown();
             populateSaleProductDropdown();
             renderSalesTable();
+            populatePurchaseSupplierDropdown();
             populatePurchaseProductDropdown();
             renderPurchasesTable();
             renderProductsTable();
+            renderCustomersTable();
+            renderSuppliersTable();
         }
 
         // =========================================================================
-        // 5. DASHBOARD & ANALYTICS ENGINE
+        // 5. DASHBOARD
         // =========================================================================
         function renderDashboard() {
-            let totalOmzet = 0;
-            let totalProfit = 0;
+            let totalOmzet = 0, totalProfit = 0;
             sales.forEach(s => {
                 const rev = s.qty * s.unitPrice;
                 const cost = s.qty * (s.unitCost || 0);
@@ -1126,32 +1194,28 @@
                 totalProfit += (rev - cost);
             });
 
-            let totalStockMl = 0;
-            let totalStockAsset = 0;
+            let totalStockMl = 0, totalStockAsset = 0;
             products.forEach(p => {
                 totalStockMl += p.stock;
                 totalStockAsset += (p.stock * (p.costPerMl || 0));
             });
 
             let totalPurchaseSpend = 0;
-            purchases.forEach(b => {
-                totalPurchaseSpend += (b.qty * b.unitCost);
-            });
+            purchases.forEach(b => { totalPurchaseSpend += (b.qty * b.unitCost); });
 
             const lowStockItems = products.filter(p => p.stock <= p.minStock);
 
             document.getElementById('kpiTotalSales').textContent = formatRp(totalOmzet);
-            document.getElementById('kpiSalesCount').textContent = `${sales.length} transaksi tercatat`;
+            document.getElementById('kpiSalesCount').textContent = `${sales.length} transaksi`;
             document.getElementById('kpiNetProfit').textContent = `Laba: ${formatRp(totalProfit)}`;
 
             document.getElementById('kpiTotalStock').textContent = `${totalStockMl.toLocaleString('id-ID')} ml`;
-            document.getElementById('kpiProductCount').textContent = `${products.length} varian bibit aktif`;
+            document.getElementById('kpiProductCount').textContent = `${products.length} varian barang`;
             document.getElementById('kpiStockAssetValue').textContent = `Aset: ${formatRp(totalStockAsset)}`;
 
             document.getElementById('kpiLowStockCount').textContent = `${lowStockItems.length} Varian`;
-
-            document.getElementById('kpiTotalPurchase').textContent = formatRp(totalPurchaseSpend);
-            document.getElementById('kpiPurchaseCount').textContent = `${purchases.length} nota pembelian`;
+            document.getElementById('kpiPartnerCount').textContent = `${customers.length} Plg / ${suppliers.length} Sup`;
+            document.getElementById('kpiTotalPurchase').textContent = `Belanja: ${formatRp(totalPurchaseSpend)}`;
 
             const alertSection = document.getElementById('lowStockAlertSection');
             const lowStockGrid = document.getElementById('lowStockListGrid');
@@ -1166,25 +1230,20 @@
                             <div class="font-bold text-xs sm:text-sm text-slate-900 truncate">${item.name}</div>
                             <div class="text-[11px] text-slate-500">Batas min: ${item.minStock} ml</div>
                         </div>
-                        <div class="text-right shrink-0">
-                            <span class="inline-block px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 font-mono font-extrabold text-xs">
-                                Sisa: ${item.stock} ml
-                            </span>
-                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 font-mono font-extrabold text-xs shrink-0">Sisa: ${item.stock} ml</span>
                     </div>
                 `).join('');
             }
 
             const stockTbody = document.getElementById('dashboardStockTableBody');
-            const sortedByStock = [...products].sort((a, b) => a.stock - b.stock);
-            stockTbody.innerHTML = sortedByStock.map(p => {
+            stockTbody.innerHTML = [...products].sort((a, b) => a.stock - b.stock).map(p => {
                 const isLow = p.stock <= p.minStock;
                 const badge = isLow
                     ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">Menipis</span>`
                     : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">Aman</span>`;
                 return `
                     <tr class="hover:bg-slate-50">
-                        <td class="py-2 px-3 font-medium text-slate-800 truncate max-w-[170px]" title="${p.name}">${p.name}</td>
+                        <td class="py-2 px-3 font-medium text-slate-800 truncate max-w-[170px]">${p.name}</td>
                         <td class="py-2 px-2.5 text-right font-mono font-bold ${isLow ? 'text-rose-600' : 'text-slate-900'}">${p.stock} ml</td>
                         <td class="py-2 px-3 text-center">${badge}</td>
                     </tr>
@@ -1193,23 +1252,18 @@
 
             const rankedProducts = products.map(p => {
                 const stats = getProductSoldStats(p.id);
-                return {
-                    ...p,
-                    soldBottles: stats.bottles,
-                    soldMl: stats.ml
-                };
+                return { ...p, soldBottles: stats.bottles, soldMl: stats.ml };
             }).sort((a, b) => b.soldBottles - a.soldBottles);
 
             const top10 = rankedProducts.slice(0, 10);
             const ctx = document.getElementById('top10Chart').getContext('2d');
             if (top10ChartInstance) top10ChartInstance.destroy();
-
             top10ChartInstance = new Chart(ctx, {
                 type: 'bar',
                 data: {
                     labels: top10.map(p => p.name.length > 24 ? p.name.substring(0, 24) + '...' : p.name),
                     datasets: [{
-                        label: 'Total Terjual (Botol)',
+                        label: 'Terjual (Botol)',
                         data: top10.map(p => p.soldBottles),
                         backgroundColor: top10.map((_, idx) => idx < 3 ? '#f59e0b' : '#0f172a'),
                         borderRadius: 6
@@ -1219,98 +1273,73 @@
                     indexAxis: 'y',
                     responsive: true,
                     maintainAspectRatio: false,
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            backgroundColor: '#0f172a',
-                            callbacks: {
-                                label: (c) => {
-                                    const item = top10[c.dataIndex];
-                                    return ` Terjual: ${item.soldBottles} botol (${item.soldMl} ml bibit)`;
-                                }
-                            }
-                        }
-                    },
-                    scales: {
-                        x: { beginAtZero: true, ticks: { font: { size: 11 } } },
-                        y: { ticks: { font: { size: 11, weight: '600' }, color: '#1e293b' } }
-                    }
+                    plugins: { legend: { display: false } },
+                    scales: { x: { beginAtZero: true }, y: { ticks: { font: { size: 11, weight: '600' } } } }
                 }
             });
 
-            const totalSoldMlAll = rankedProducts.reduce((s, p) => s + p.soldMl, 0);
-            const avgSoldMl = products.length > 0 ? (totalSoldMlAll / products.length) : 0;
-
+            const avgSoldMl = products.length > 0 ? (rankedProducts.reduce((s, p) => s + p.soldMl, 0) / products.length) : 0;
             const toIncrease = rankedProducts.filter(p => p.soldMl >= Math.max(15, avgSoldMl) || (p.soldMl > 0 && p.stock <= p.soldMl));
             const toReduce = rankedProducts.filter(p => p.soldMl < Math.max(15, avgSoldMl * 0.4) && p.stock >= p.minStock * 2.5);
 
             document.getElementById('increaseCountBadge').textContent = `${toIncrease.length} Varian`;
             document.getElementById('reduceCountBadge').textContent = `${toReduce.length} Varian`;
 
-            const incContainer = document.getElementById('increaseStockList');
-            if (toIncrease.length === 0) {
-                incContainer.innerHTML = `<p class="text-xs text-slate-500 italic">Belum ada produk dengan lonjakan permintaan signifikan.</p>`;
-            } else {
-                incContainer.innerHTML = toIncrease.slice(0, 5).map(p => {
-                    const saranTambahMl = Math.max(100, Math.ceil((p.soldMl * 1.5 - p.stock) / 50) * 50);
-                    return `
-                        <div class="bg-white rounded-xl p-3 border border-emerald-200/80 flex items-center justify-between gap-2 shadow-sm">
-                            <div class="truncate">
-                                <div class="font-bold text-xs text-slate-900 truncate">${p.name}</div>
-                                <div class="text-[11px] text-slate-500">Terpakai: <strong class="text-emerald-700">${p.soldMl} ml (${p.soldBottles} btl)</strong> • Sisa: <strong>${p.stock} ml</strong></div>
-                            </div>
-                            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-[11px] shrink-0">
-                                +Restock ~${saranTambahMl} ml
-                            </span>
+            document.getElementById('increaseStockList').innerHTML = toIncrease.length === 0
+                ? `<p class="text-xs text-slate-500 italic">Belum ada barang dengan lonjakan permintaan.</p>`
+                : toIncrease.slice(0, 5).map(p => `
+                    <div class="bg-white rounded-xl p-3 border border-emerald-200/80 flex items-center justify-between gap-2 shadow-sm">
+                        <div class="truncate">
+                            <div class="font-bold text-xs text-slate-900 truncate">${p.name}</div>
+                            <div class="text-[11px] text-slate-500">Terpakai: <strong class="text-emerald-700">${p.soldMl} ml</strong> • Sisa: <strong>${p.stock} ml</strong></div>
                         </div>
-                    `;
-                }).join('');
-            }
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-[11px] shrink-0">+Restock</span>
+                    </div>
+                `).join('');
 
-            const redContainer = document.getElementById('reduceStockList');
-            if (toReduce.length === 0) {
-                redContainer.innerHTML = `<p class="text-xs text-slate-500 italic">Semua stok bergerak sehat dan seimbang dengan penjualan.</p>`;
-            } else {
-                redContainer.innerHTML = toReduce.slice(0, 5).map(p => `
+            document.getElementById('reduceStockList').innerHTML = toReduce.length === 0
+                ? `<p class="text-xs text-slate-500 italic">Semua stok bergerak sehat.</p>`
+                : toReduce.slice(0, 5).map(p => `
                     <div class="bg-white rounded-xl p-3 border border-amber-200/80 flex items-center justify-between gap-2 shadow-sm">
                         <div class="truncate">
                             <div class="font-bold text-xs text-slate-900 truncate">${p.name}</div>
-                            <div class="text-[11px] text-slate-500">Terpakai: <strong class="text-amber-700">${p.soldMl} ml</strong> • Menumpuk: <strong>${p.stock} ml</strong></div>
+                            <div class="text-[11px] text-slate-500">Terpakai: <strong class="text-amber-700">${p.soldMl} ml</strong> • Sisa: <strong>${p.stock} ml</strong></div>
                         </div>
-                        <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold text-[11px] shrink-0">
-                            Tahan Beli / Bundling
-                        </span>
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold text-[11px] shrink-0">Tahan Beli</span>
                     </div>
                 `).join('');
-            }
         }
 
         // =========================================================================
-        // 6. PENJUALAN MODULE (CREATE, UPDATE, DELETE + SEARCH + KEMASAN 5/10/30/50ML)
+        // 6. PENJUALAN (RELASI PELANGGAN & BARANG)
         // =========================================================================
+        function populateSaleCustomerDropdown() {
+            const sel = document.getElementById('saleCustomerSelect');
+            const curr = sel.value;
+            sel.innerHTML = customers.map(c => `<option value="${c.id}">[${c.code}] ${c.name}</option>`).join('');
+            if (customers.some(c => c.id === curr)) sel.value = curr;
+            onSaleCustomerChange();
+        }
+
+        function onSaleCustomerChange() {
+            const c = getCustomerById(document.getElementById('saleCustomerSelect').value);
+            const box = document.getElementById('saleCustomerPhoneInfo');
+            if (c) {
+                box.innerHTML = `<span>No. Tlp: <strong class="font-mono text-slate-900">${c.phone || '-'}</strong></span><span>Alamat: <strong class="text-slate-900">${c.address || '-'}</strong></span>`;
+            }
+        }
+
         function populateSaleProductDropdown() {
             const keyword = (document.getElementById('saleProductSearch')?.value || '').toLowerCase().trim();
             const selectEl = document.getElementById('saleProductSelect');
             const currentSelected = selectEl.value;
-
-            const filtered = products.filter(p =>
-                p.name.toLowerCase().includes(keyword) ||
-                p.sku.toLowerCase().includes(keyword) ||
-                p.category.toLowerCase().includes(keyword)
-            );
-
+            const filtered = products.filter(p => p.name.toLowerCase().includes(keyword) || p.sku.toLowerCase().includes(keyword));
             if (filtered.length === 0) {
-                selectEl.innerHTML = `<option value="">-- Bibit parfum "${keyword}" tidak ditemukan --</option>`;
+                selectEl.innerHTML = `<option value="">-- Barang tidak ditemukan --</option>`;
                 return;
             }
-
-            selectEl.innerHTML = filtered.map(p =>
-                `<option value="${p.id}">[${p.sku}] ${p.name} — Stok: ${p.stock} ml (${formatRp(p.costPerMl)}/ml)</option>`
-            ).join('');
-
-            if (filtered.some(p => p.id === currentSelected)) {
-                selectEl.value = currentSelected;
-            }
+            selectEl.innerHTML = filtered.map(p => `<option value="${p.id}">[${p.sku}] ${p.name} — Stok: ${p.stock} ml (${formatRp(p.costPerMl)}/ml)</option>`).join('');
+            if (filtered.some(p => p.id === currentSelected)) selectEl.value = currentSelected;
             onSaleProductChange(false);
         }
 
@@ -1328,57 +1357,37 @@
         }
 
         function onSaleProductChange(overrideDefaults = true) {
-            const prodId = document.getElementById('saleProductSelect').value;
-            const prod = getProductById(prodId);
+            const prod = getProductById(document.getElementById('saleProductSelect').value);
             const infoEl = document.getElementById('saleSelectedProductInfo');
             const isEditing = document.getElementById('editSaleId').value !== '';
-
-            if (!prod) {
-                infoEl.innerHTML = `<span>Pilih bibit parfum terlebih dahulu</span>`;
-                return;
-            }
-
+            if (!prod) { infoEl.innerHTML = ''; return; }
             infoEl.innerHTML = `
-                <span>Sisa Stok Bibit: <strong class="${prod.stock <= prod.minStock ? 'text-rose-600' : 'text-emerald-700'}">${prod.stock} ml</strong></span>
+                <span>Sisa Stok: <strong class="${prod.stock <= prod.minStock ? 'text-rose-600' : 'text-emerald-700'}">${prod.stock} ml</strong></span>
                 <span>HPP Bibit: <strong class="text-slate-900">${formatRp(prod.costPerMl)} / ml</strong></span>
             `;
-
-            if (overrideDefaults && !isEditing) {
-                onSalePackagingChange();
-            } else {
-                updateSalePreviewTotal();
-            }
-        }
-
-        function recalcSaleUnitHppAndPreview() {
-            updateSalePreviewTotal();
+            if (overrideDefaults && !isEditing) onSalePackagingChange();
+            else updateSalePreviewTotal();
         }
 
         function updateSalePreviewTotal() {
-            const prodId = document.getElementById('saleProductSelect').value;
-            const prod = getProductById(prodId);
+            const prod = getProductById(document.getElementById('saleProductSelect').value);
             const pkgMl = parseInt(document.getElementById('salePackaging').value, 10) || 30;
             const bibitPerBottle = Number(document.getElementById('saleBibitMlPerBottle').value) || 0;
             const qty = Number(document.getElementById('saleQty').value) || 0;
             const price = Number(document.getElementById('salePrice').value) || 0;
 
-            const hppBreakdown = calculateBottleHpp(prod, pkgMl, bibitPerBottle);
-            const totalMlUsed = qty * bibitPerBottle;
-            const total = qty * price;
-            const profit = qty * (price - hppBreakdown.totalUnitHpp);
-
-            document.getElementById('salePreviewHppDetail').textContent = `HPP/btl: ${formatRp(hppBreakdown.totalUnitHpp)} (Bibit ${formatRp(hppBreakdown.bibitCost)} + Botol ${formatRp(hppBreakdown.extraCost)})`;
-            document.getElementById('salePreviewMlUsed').textContent = `Potong Stok: ${totalMlUsed} ml`;
-            document.getElementById('salePreviewTotal').textContent = formatRp(total);
-            document.getElementById('salePreviewProfit').textContent = `Est. Laba Bersih: ${formatRp(profit)}`;
+            const hpp = calculateBottleHpp(prod, pkgMl, bibitPerBottle);
+            document.getElementById('salePreviewHppDetail').textContent = `HPP/btl: ${formatRp(hpp.totalUnitHpp)} (Bibit ${formatRp(hpp.bibitCost)} + Botol ${formatRp(hpp.extraCost)})`;
+            document.getElementById('salePreviewMlUsed').textContent = `Potong Stok: ${qty * bibitPerBottle} ml`;
+            document.getElementById('salePreviewTotal').textContent = formatRp(qty * price);
+            document.getElementById('salePreviewProfit').textContent = `Est. Laba: ${formatRp(qty * (price - hpp.totalUnitHpp))}`;
         }
 
         async function handleSaveSale(event) {
             event.preventDefault();
             const editId = document.getElementById('editSaleId').value;
             const date = document.getElementById('saleDate').value || todayStr;
-            const customer = document.getElementById('saleCustomer').value.trim() || 'Pelanggan Umum';
-            const phone = document.getElementById('salePhone').value.trim();
+            const customerId = document.getElementById('saleCustomerSelect').value;
             const productId = document.getElementById('saleProductSelect').value;
             const packagingMl = parseInt(document.getElementById('salePackaging').value, 10) || 30;
             const bibitMlPerBottle = Number(document.getElementById('saleBibitMlPerBottle').value) || 0;
@@ -1387,14 +1396,7 @@
             const note = document.getElementById('saleNote').value.trim();
 
             const prod = getProductById(productId);
-            if (!prod) {
-                showToast('Harap pilih produk parfum yang valid!');
-                return;
-            }
-            if (qty <= 0 || bibitMlPerBottle <= 0) {
-                showToast('Jumlah botol dan takaran bibit (ml) minimal harus lebih dari 0.');
-                return;
-            }
+            if (!prod || qty <= 0) return;
 
             const totalMlNeeded = qty * bibitMlPerBottle;
             const hppInfo = calculateBottleHpp(prod, packagingMl, bibitMlPerBottle);
@@ -1402,57 +1404,34 @@
             if (editId) {
                 const oldSale = sales.find(s => s.id === editId);
                 if (!oldSale) return;
-
                 const oldProd = getProductById(oldSale.productId);
                 const oldTotalMl = oldSale.qty * (oldSale.bibitMlPerBottle || 0);
                 if (oldProd) oldProd.stock += oldTotalMl;
 
                 if (prod.stock < totalMlNeeded) {
                     if (oldProd) oldProd.stock -= oldTotalMl;
-                    showToast(`Stok bibit ${prod.name} tidak cukup (butuh ${totalMlNeeded} ml, sisa ${prod.stock} ml)!`);
+                    showToast(`Stok ${prod.name} tidak cukup (sisa ${prod.stock} ml)!`);
                     return;
                 }
 
                 prod.stock -= totalMlNeeded;
-                oldSale.date = date;
-                oldSale.customer = customer;
-                oldSale.phone = phone;
-                oldSale.productId = productId;
-                oldSale.packagingMl = packagingMl;
-                oldSale.bibitMlPerBottle = bibitMlPerBottle;
-                oldSale.qty = qty;
-                oldSale.unitPrice = unitPrice;
-                oldSale.unitCost = hppInfo.totalUnitHpp;
-                oldSale.note = note;
+                Object.assign(oldSale, { date, customerId, productId, packagingMl, bibitMlPerBottle, qty, unitPrice, unitCost: hppInfo.totalUnitHpp, note });
 
                 if (oldProd && oldProd.id !== prod.id) await sbUpsertProduct(oldProd);
                 await sbUpsertProduct(prod);
                 await sbUpsertSale(oldSale);
-                showToast('Transaksi penjualan diperbarui & stok bibit (ml) disesuaikan!');
+                showToast('Transaksi penjualan diperbarui!');
             } else {
                 if (prod.stock < totalMlNeeded) {
-                    showToast(`Stok bibit ${prod.name} tidak cukup! Butuh ${totalMlNeeded} ml, sisa stok ${prod.stock} ml.`);
+                    showToast(`Stok ${prod.name} tidak cukup! Butuh ${totalMlNeeded} ml, sisa ${prod.stock} ml.`);
                     return;
                 }
-
                 prod.stock -= totalMlNeeded;
-                const newSale = {
-                    id: 'sale-' + Date.now(),
-                    date,
-                    customer,
-                    phone,
-                    productId,
-                    packagingMl,
-                    bibitMlPerBottle,
-                    qty,
-                    unitPrice,
-                    unitCost: hppInfo.totalUnitHpp,
-                    note
-                };
+                const newSale = { id: 'sale-' + Date.now(), date, customerId, productId, packagingMl, bibitMlPerBottle, qty, unitPrice, unitCost: hppInfo.totalUnitHpp, note };
                 sales.unshift(newSale);
                 await sbUpsertProduct(prod);
                 await sbUpsertSale(newSale);
-                showToast(`Penjualan ${prod.name} ${packagingMl}ml (${qty} btl / -${totalMlNeeded} ml) tercatat!`);
+                showToast(`Penjualan ${prod.name} (-${totalMlNeeded} ml) berhasil disimpan!`);
             }
 
             resetSaleForm();
@@ -1462,13 +1441,10 @@
         function startEditSale(saleId) {
             const s = sales.find(item => item.id === saleId);
             if (!s) return;
-
             document.getElementById('editSaleId').value = s.id;
             document.getElementById('saleDate').value = s.date;
-            document.getElementById('saleCustomer').value = s.customer;
-            document.getElementById('salePhone').value = s.phone || '';
-            document.getElementById('saleProductSearch').value = '';
-            populateSaleProductDropdown();
+            document.getElementById('saleCustomerSelect').value = s.customerId;
+            onSaleCustomerChange();
             document.getElementById('saleProductSelect').value = s.productId;
             document.getElementById('salePackaging').value = s.packagingMl || 30;
             document.getElementById('saleBibitMlPerBottle').value = s.bibitMlPerBottle || 15;
@@ -1477,35 +1453,21 @@
             document.getElementById('saleNote').value = s.note || '';
 
             document.getElementById('saleFormTitle').textContent = 'Edit Transaksi Penjualan';
-            document.getElementById('saleFormBadge').className = 'w-8 h-8 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center';
-            document.getElementById('saleFormBadge').innerHTML = '<i class="fa-solid fa-pen"></i>';
-            document.getElementById('saleSubmitBtn').className = 'w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2';
             document.getElementById('saleSubmitBtn').innerHTML = '<i class="fa-solid fa-save"></i><span>Simpan Perubahan</span>';
             document.getElementById('cancelEditSaleBtn').classList.remove('hidden');
-
             onSaleProductChange(false);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function resetSaleForm() {
             document.getElementById('editSaleId').value = '';
             document.getElementById('saleDate').value = todayStr;
-            document.getElementById('saleCustomer').value = 'Pelanggan Umum';
-            document.getElementById('salePhone').value = '';
-            document.getElementById('saleProductSearch').value = '';
             document.getElementById('salePackaging').value = '30';
             document.getElementById('saleBibitMlPerBottle').value = 15;
             document.getElementById('saleQty').value = 1;
             document.getElementById('saleNote').value = '';
-
-            document.getElementById('saleFormTitle').textContent = 'Input Transaksi Penjualan Baru';
-            document.getElementById('saleFormBadge').className = 'w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center';
-            document.getElementById('saleFormBadge').innerHTML = '<i class="fa-solid fa-plus"></i>';
-            document.getElementById('saleSubmitBtn').className = 'w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2';
+            document.getElementById('saleFormTitle').textContent = 'Input Transaksi Penjualan';
             document.getElementById('saleSubmitBtn').innerHTML = '<i class="fa-solid fa-check-circle"></i><span>Simpan Transaksi Penjualan</span>';
             document.getElementById('cancelEditSaleBtn').classList.add('hidden');
-
-            populateSaleProductDropdown();
             onSaleProductChange(true);
         }
 
@@ -1513,108 +1475,86 @@
             const s = sales.find(item => item.id === saleId);
             if (!s) return;
             const prod = getProductById(s.productId);
-            const prodName = prod ? prod.name : 'Produk';
-            const totalMlReturned = s.qty * (s.bibitMlPerBottle || 0);
-
-            askConfirm(`Hapus transaksi "${prodName}" (${s.qty} btl)? Stok bibit sebanyak ${totalMlReturned} ml akan dikembalikan ke gudang.`, async () => {
-                if (prod) {
-                    prod.stock += totalMlReturned;
-                    await sbUpsertProduct(prod);
-                }
+            const mlBack = s.qty * (s.bibitMlPerBottle || 0);
+            askConfirm(`Hapus penjualan ini? Stok bibit ${mlBack} ml akan dikembalikan.`, async () => {
+                if (prod) { prod.stock += mlBack; await sbUpsertProduct(prod); }
                 sales = sales.filter(item => item.id !== saleId);
                 await sbDeleteSale(saleId);
-                if (document.getElementById('editSaleId').value === saleId) resetSaleForm();
                 refreshAllViews();
-                showToast(`Transaksi dihapus & ${totalMlReturned} ml stok bibit dikembalikan.`);
+                showToast('Penjualan dihapus & stok dikembalikan.');
             });
         }
 
         function renderSalesTable() {
-            const query = (document.getElementById('salesHistorySearch')?.value || '').toLowerCase().trim();
+            const q = (document.getElementById('salesHistorySearch')?.value || '').toLowerCase().trim();
             const tbody = document.getElementById('salesTableBody');
-
             const filtered = sales.filter(s => {
-                const prod = getProductById(s.productId);
-                const prodName = prod ? prod.name.toLowerCase() : '';
-                return prodName.includes(query) ||
-                       s.customer.toLowerCase().includes(query) ||
-                       (s.phone && s.phone.toLowerCase().includes(query)) ||
-                       String(s.packagingMl || '').includes(query) ||
-                       s.date.includes(query) ||
-                       (s.note && s.note.toLowerCase().includes(query));
+                const p = getProductById(s.productId);
+                const c = getCustomerById(s.customerId);
+                return (p && p.name.toLowerCase().includes(q)) ||
+                       (c && (c.name.toLowerCase().includes(q) || (c.phone && c.phone.includes(q)))) ||
+                       s.date.includes(q);
             });
 
             if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-500">Belum ada data transaksi penjualan yang sesuai pencarian.</td></tr>`;
-                document.getElementById('salesTableFooterCount').textContent = '0 transaksi ditampilkan';
-                document.getElementById('salesTableFooterTotal').textContent = 'Total: Rp 0';
+                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-500">Belum ada data penjualan.</td></tr>`;
                 return;
             }
 
-            let sumFiltered = 0;
+            let sumTotal = 0;
             tbody.innerHTML = filtered.map(s => {
-                const prod = getProductById(s.productId);
-                const prodName = prod ? prod.name : '(Produk Dihapus)';
+                const p = getProductById(s.productId);
+                const c = getCustomerById(s.customerId);
                 const total = s.qty * s.unitPrice;
                 const profit = s.qty * (s.unitPrice - (s.unitCost || 0));
-                const totalMlUsed = s.qty * (s.bibitMlPerBottle || 0);
-                sumFiltered += total;
-
+                sumTotal += total;
                 return `
-                    <tr class="hover:bg-slate-50 transition-colors">
+                    <tr class="hover:bg-slate-50">
                         <td class="py-3 px-3 font-mono text-xs text-slate-600 whitespace-nowrap">${s.date}</td>
                         <td class="py-3 px-3">
-                            <div class="font-bold text-slate-900">${s.customer}</div>
-                            <div class="text-[11px] font-mono text-slate-500">
-                                ${s.phone ? `<i class="fa-solid fa-phone text-[9px] text-emerald-600 mr-1"></i>${s.phone}` : '<span class="italic text-slate-400">Tanpa no. tlp</span>'}
-                            </div>
+                            <div class="font-bold text-slate-900">${c ? c.name : 'Pelanggan Umum'}</div>
+                            <div class="text-[11px] font-mono text-slate-500">${c && c.phone ? c.phone : '-'}</div>
                         </td>
                         <td class="py-3 px-3">
-                            <div class="font-bold text-slate-900">${prodName}</div>
-                            <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
-                                <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-mono font-bold text-[10px]">
-                                    Kemasan ${s.packagingMl || 30}ml
-                                </span>
-                                <span class="text-[11px] text-slate-500">(-${totalMlUsed}ml bibit) ${s.note ? '• ' + s.note : ''}</span>
-                            </div>
+                            <div class="font-bold text-slate-900">${p ? p.name : '(Barang Dihapus)'}</div>
+                            <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-mono font-bold text-[10px]">Kemasan ${s.packagingMl || 30}ml (-${s.qty * (s.bibitMlPerBottle || 0)}ml)</span>
                         </td>
-                        <td class="py-3 px-2.5 text-center font-mono font-bold text-slate-800">${s.qty} btl</td>
-                        <td class="py-3 px-3 text-right font-mono font-bold text-slate-900 whitespace-nowrap">${formatRp(total)}</td>
-                        <td class="py-3 px-3 text-right font-mono font-semibold text-emerald-600 whitespace-nowrap">+${formatRp(profit)}</td>
+                        <td class="py-3 px-2.5 text-center font-mono font-bold">${s.qty} btl</td>
+                        <td class="py-3 px-3 text-right font-mono font-bold">${formatRp(total)}</td>
+                        <td class="py-3 px-3 text-right font-mono font-semibold text-emerald-600">+${formatRp(profit)}</td>
                         <td class="py-3 px-2.5 text-center whitespace-nowrap">
-                            <button onclick="startEditSale('${s.id}')" title="Edit Transaksi" class="p-1.5 rounded-lg text-amber-600 hover:bg-amber-50 transition-colors mr-1">
-                                <i class="fa-solid fa-pen-to-square"></i>
-                            </button>
-                            <button onclick="deleteSale('${s.id}')" title="Hapus Transaksi" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 transition-colors">
-                                <i class="fa-solid fa-trash-can"></i>
-                            </button>
+                            <button onclick="startEditSale('${s.id}')" class="p-1.5 rounded-lg text-amber-600 hover:bg-amber-50 mr-1"><i class="fa-solid fa-pen-to-square"></i></button>
+                            <button onclick="deleteSale('${s.id}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50"><i class="fa-solid fa-trash-can"></i></button>
                         </td>
                     </tr>
                 `;
             }).join('');
 
-            document.getElementById('salesTableFooterCount').textContent = `Menampilkan ${filtered.length} dari ${sales.length} transaksi`;
-            document.getElementById('salesTableFooterTotal').textContent = `Total: ${formatRp(sumFiltered)}`;
+            document.getElementById('salesTableFooterCount').textContent = `${filtered.length} transaksi`;
+            document.getElementById('salesTableFooterTotal').textContent = `Total: ${formatRp(sumTotal)}`;
         }
 
         // =========================================================================
-        // 7. PEMBELIAN / RESTOCK MODULE (PER ML)
+        // 7. PEMBELIAN (RELASI SUPPLIER & BARANG)
         // =========================================================================
+        function populatePurchaseSupplierDropdown() {
+            const sel = document.getElementById('purchaseSupplierSelect');
+            const curr = sel.value;
+            sel.innerHTML = suppliers.map(s => `<option value="${s.id}">[${s.code}] ${s.name}</option>`).join('');
+            if (suppliers.some(s => s.id === curr)) sel.value = curr;
+        }
+
         function populatePurchaseProductDropdown() {
-            const selectEl = document.getElementById('purchaseProductSelect');
-            const currentVal = selectEl.value;
-            selectEl.innerHTML = products.map(p =>
-                `<option value="${p.id}">[${p.sku}] ${p.name} — Sisa Stok: ${p.stock} ml</option>`
-            ).join('');
-            if (products.some(p => p.id === currentVal)) selectEl.value = currentVal;
+            const sel = document.getElementById('purchaseProductSelect');
+            const curr = sel.value;
+            sel.innerHTML = products.map(p => `<option value="${p.id}">[${p.sku}] ${p.name} — Stok: ${p.stock} ml</option>`).join('');
+            if (products.some(p => p.id === curr)) sel.value = curr;
             onPurchaseProductChange();
         }
 
         function onPurchaseProductChange() {
-            const prod = getProductById(document.getElementById('purchaseProductSelect').value);
-            if (prod) {
-                document.getElementById('purchaseCost').value = prod.costPerMl;
-            }
+            const p = getProductById(document.getElementById('purchaseProductSelect').value);
+            if (p) document.getElementById('purchaseCost').value = p.costPerMl;
             updatePurchasePreviewTotal();
         }
 
@@ -1627,7 +1567,7 @@
         async function handleSavePurchase(event) {
             event.preventDefault();
             const date = document.getElementById('purchaseDate').value || todayStr;
-            const supplier = document.getElementById('purchaseSupplier').value.trim() || 'Supplier Umum';
+            const supplierId = document.getElementById('purchaseSupplierSelect').value;
             const productId = document.getElementById('purchaseProductSelect').value;
             const qty = Number(document.getElementById('purchaseQty').value) || 0;
             const unitCost = Number(document.getElementById('purchaseCost').value) || 0;
@@ -1639,15 +1579,7 @@
             prod.stock += qty;
             prod.costPerMl = unitCost;
 
-            const newBuy = {
-                id: 'buy-' + Date.now(),
-                date,
-                supplier,
-                productId,
-                qty,
-                unitCost,
-                note
-            };
+            const newBuy = { id: 'buy-' + Date.now(), date, supplierId, productId, qty, unitCost, note };
             purchases.unshift(newBuy);
             await sbUpsertProduct(prod);
             await sbInsertPurchase(newBuy);
@@ -1655,58 +1587,51 @@
             document.getElementById('purchaseQty').value = 100;
             document.getElementById('purchaseNote').value = '';
             refreshAllViews();
-            showToast(`Restock ${prod.name} (+${qty} ml) berhasil ditambahkan!`);
+            showToast(`Restock ${prod.name} (+${qty} ml) berhasil disimpan!`);
         }
 
         function deletePurchase(buyId) {
             const b = purchases.find(item => item.id === buyId);
             if (!b) return;
             const prod = getProductById(b.productId);
-
-            askConfirm(`Hapus nota pembelian ini? Stok bibit akan dikurangi kembali sebanyak ${b.qty} ml.`, async () => {
-                if (prod) {
-                    prod.stock = Math.max(0, prod.stock - b.qty);
-                    await sbUpsertProduct(prod);
-                }
+            askConfirm(`Hapus nota pembelian ini? Stok akan dikurangi ${b.qty} ml.`, async () => {
+                if (prod) { prod.stock = Math.max(0, prod.stock - b.qty); await sbUpsertProduct(prod); }
                 purchases = purchases.filter(item => item.id !== buyId);
                 await sbDeletePurchase(buyId);
                 refreshAllViews();
-                showToast('Nota pembelian dihapus & stok (ml) disesuaikan.');
+                showToast('Nota pembelian dihapus.');
             });
         }
 
         function renderPurchasesTable() {
-            const query = (document.getElementById('purchaseHistorySearch')?.value || '').toLowerCase().trim();
+            const q = (document.getElementById('purchaseHistorySearch')?.value || '').toLowerCase().trim();
             const tbody = document.getElementById('purchasesTableBody');
-
             const filtered = purchases.filter(b => {
-                const prod = getProductById(b.productId);
-                const prodName = prod ? prod.name.toLowerCase() : '';
-                return prodName.includes(query) || b.supplier.toLowerCase().includes(query) || b.date.includes(query);
+                const p = getProductById(b.productId);
+                const sup = getSupplierById(b.supplierId);
+                return (p && p.name.toLowerCase().includes(q)) || (sup && sup.name.toLowerCase().includes(q)) || b.date.includes(q);
             });
 
             if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-500">Belum ada riwayat pembelian stok.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-500">Belum ada data pembelian.</td></tr>`;
                 return;
             }
 
             tbody.innerHTML = filtered.map(b => {
-                const prod = getProductById(b.productId);
-                const prodName = prod ? prod.name : '(Produk Dihapus)';
+                const p = getProductById(b.productId);
+                const sup = getSupplierById(b.supplierId);
                 return `
                     <tr class="hover:bg-slate-50">
                         <td class="py-3 px-3.5 font-mono text-xs text-slate-600 whitespace-nowrap">${b.date}</td>
                         <td class="py-3 px-3.5">
-                            <div class="font-bold text-slate-900">${prodName}</div>
-                            <div class="text-[11px] text-slate-500">${b.supplier} ${b.note ? '• ' + b.note : ''}</div>
+                            <div class="font-bold text-slate-900">${p ? p.name : '(Barang Dihapus)'}</div>
+                            <div class="text-[11px] text-slate-500">${sup ? sup.name : 'Supplier'} ${b.note ? '• ' + b.note : ''}</div>
                         </td>
                         <td class="py-3 px-2.5 text-center font-mono font-bold text-sky-700">+${b.qty} ml</td>
-                        <td class="py-3 px-3 text-right font-mono text-slate-700 whitespace-nowrap">${formatRp(b.unitCost)}/ml</td>
-                        <td class="py-3 px-3 text-right font-mono font-bold text-slate-900 whitespace-nowrap">${formatRp(b.qty * b.unitCost)}</td>
+                        <td class="py-3 px-3 text-right font-mono text-slate-700">${formatRp(b.unitCost)}/ml</td>
+                        <td class="py-3 px-3 text-right font-mono font-bold text-slate-900">${formatRp(b.qty * b.unitCost)}</td>
                         <td class="py-3 px-3 text-center">
-                            <button onclick="deletePurchase('${b.id}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50">
-                                <i class="fa-solid fa-trash-can"></i>
-                            </button>
+                            <button onclick="deletePurchase('${b.id}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50"><i class="fa-solid fa-trash-can"></i></button>
                         </td>
                     </tr>
                 `;
@@ -1714,35 +1639,26 @@
         }
 
         // =========================================================================
-        // 8. MASTER PRODUK MODULE (HPP PER ML)
+        // 8. MASTER BARANG (PRODUCTS)
         // =========================================================================
         function renderProductsTable() {
-            const query = (document.getElementById('productCatalogSearch')?.value || '').toLowerCase().trim();
+            const q = (document.getElementById('productCatalogSearch')?.value || '').toLowerCase().trim();
             const tbody = document.getElementById('productsTableBody');
-
-            const filtered = products.filter(p =>
-                p.name.toLowerCase().includes(query) ||
-                p.sku.toLowerCase().includes(query) ||
-                p.category.toLowerCase().includes(query)
-            );
+            const filtered = products.filter(p => p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q));
 
             tbody.innerHTML = filtered.map(p => {
-                const soldStats = getProductSoldStats(p.id);
+                const stats = getProductSoldStats(p.id);
                 const isLow = p.stock <= p.minStock;
                 return `
                     <tr class="hover:bg-slate-50">
                         <td class="py-3 px-4 font-mono font-bold text-xs text-slate-600">${p.sku}</td>
                         <td class="py-3 px-4 font-bold text-slate-900">${p.name}</td>
                         <td class="py-3 px-3 text-xs text-slate-600">${p.category}</td>
-                        <td class="py-3 px-3 text-right font-mono font-bold text-emerald-700">${formatRp(p.costPerMl)} / ml</td>
+                        <td class="py-3 px-3 text-right font-mono font-bold text-emerald-700">${formatRp(p.costPerMl)}</td>
                         <td class="py-3 px-3 text-right font-mono text-slate-600">${formatRp(p.costPerMl * 100)}</td>
-                        <td class="py-3 px-3 text-center">
-                            <span class="px-2.5 py-1 rounded-lg font-mono font-extrabold text-xs ${isLow ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-900'}">
-                                ${p.stock} ml
-                            </span>
-                        </td>
+                        <td class="py-3 px-3 text-center"><span class="px-2.5 py-1 rounded-lg font-mono font-extrabold text-xs ${isLow ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-900'}">${p.stock} ml</span></td>
                         <td class="py-3 px-3 text-center font-mono text-xs text-slate-500">${p.minStock} ml</td>
-                        <td class="py-3 px-3 text-center font-mono text-xs font-semibold text-amber-700">${soldStats.bottles} btl (${soldStats.ml}ml)</td>
+                        <td class="py-3 px-3 text-center font-mono text-xs font-semibold text-amber-700">${stats.bottles} btl (${stats.ml}ml)</td>
                         <td class="py-3 px-3 text-center whitespace-nowrap">
                             <button onclick="openEditProductModal('${p.id}')" class="p-1.5 rounded-lg text-amber-600 hover:bg-amber-50 mr-1"><i class="fa-solid fa-pen"></i></button>
                             <button onclick="deleteProduct('${p.id}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50"><i class="fa-solid fa-trash-can"></i></button>
@@ -1759,23 +1675,22 @@
 
         function openNewProductModal() {
             document.getElementById('editProductId').value = '';
-            document.getElementById('productModalTitle').textContent = 'Tambah Varian Bibit Parfum';
+            document.getElementById('productModalTitle').textContent = 'Tambah Data Barang';
             document.getElementById('prodSku').value = 'PRF-0' + (products.length + 1);
             document.getElementById('prodName').value = '';
             document.getElementById('prodCostPerMl').value = 500;
             syncModalCost100Ml();
             document.getElementById('prodStock').value = 250;
             document.getElementById('prodMinStock').value = 80;
-            const m = document.getElementById('productModal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
+            document.getElementById('productModal').classList.remove('hidden');
+            document.getElementById('productModal').classList.add('flex');
         }
 
         function openEditProductModal(prodId) {
             const p = getProductById(prodId);
             if (!p) return;
             document.getElementById('editProductId').value = p.id;
-            document.getElementById('productModalTitle').textContent = 'Edit Data Bibit Parfum';
+            document.getElementById('productModalTitle').textContent = 'Edit Data Barang';
             document.getElementById('prodSku').value = p.sku;
             document.getElementById('prodName').value = p.name;
             document.getElementById('prodCategory').value = p.category;
@@ -1783,15 +1698,13 @@
             syncModalCost100Ml();
             document.getElementById('prodStock').value = p.stock;
             document.getElementById('prodMinStock').value = p.minStock;
-            const m = document.getElementById('productModal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
+            document.getElementById('productModal').classList.remove('hidden');
+            document.getElementById('productModal').classList.add('flex');
         }
 
         function closeProductModal() {
-            const m = document.getElementById('productModal');
-            m.classList.add('hidden');
-            m.classList.remove('flex');
+            document.getElementById('productModal').classList.add('hidden');
+            document.getElementById('productModal').classList.remove('flex');
         }
 
         async function handleSaveProduct(event) {
@@ -1806,21 +1719,14 @@
 
             if (id) {
                 const p = getProductById(id);
-                if (p) {
-                    Object.assign(p, { sku, name, category, costPerMl, stock, minStock });
-                    await sbUpsertProduct(p);
-                }
-                showToast('Data bibit parfum berhasil diperbarui!');
+                if (p) { Object.assign(p, { sku, name, category, costPerMl, stock, minStock }); await sbUpsertProduct(p); }
+                showToast('Data barang diperbarui!');
             } else {
-                const newProd = {
-                    id: 'p-' + Date.now(),
-                    sku, name, category, costPerMl, stock, minStock
-                };
+                const newProd = { id: 'p-' + Date.now(), sku, name, category, costPerMl, stock, minStock };
                 products.push(newProd);
                 await sbUpsertProduct(newProd);
-                showToast(`Varian bibit baru "${name}" ditambahkan!`);
+                showToast('Barang baru ditambahkan!');
             }
-
             closeProductModal();
             refreshAllViews();
         }
@@ -1828,61 +1734,245 @@
         function deleteProduct(prodId) {
             const p = getProductById(prodId);
             if (!p) return;
-            askConfirm(`Hapus produk "${p.name}" dari katalog master?`, async () => {
+            askConfirm(`Hapus barang "${p.name}"?`, async () => {
                 products = products.filter(item => item.id !== prodId);
                 await sbDeleteProduct(prodId);
                 refreshAllViews();
-                showToast('Produk dihapus dari katalog.');
+                showToast('Barang dihapus.');
             });
         }
 
         // =========================================================================
-        // 9. PENYIMPANAN LOKAL DI PC (SAVE & LOAD FILE JSON + EKSPOR CSV)
+        // 9. MASTER PELANGGAN (CUSTOMERS)
+        // =========================================================================
+        function renderCustomersTable() {
+            const q = (document.getElementById('customerSearchInput')?.value || '').toLowerCase().trim();
+            const tbody = document.getElementById('customersTableBody');
+            const filtered = customers.filter(c => c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q) || (c.phone && c.phone.includes(q)));
+
+            tbody.innerHTML = filtered.map(c => {
+                const custSales = sales.filter(s => s.customerId === c.id);
+                const totalSpend = custSales.reduce((sum, s) => sum + (s.qty * s.unitPrice), 0);
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="py-3 px-4 font-mono font-bold text-xs text-slate-600">${c.code}</td>
+                        <td class="py-3 px-4 font-bold text-slate-900">${c.name}</td>
+                        <td class="py-3 px-3 font-mono text-xs text-slate-700">${c.phone || '-'}</td>
+                        <td class="py-3 px-3 text-xs text-slate-600">${c.address || '-'}</td>
+                        <td class="py-3 px-3 text-center font-mono font-bold text-emerald-700">${custSales.length}x</td>
+                        <td class="py-3 px-3 text-right font-mono font-bold text-slate-900">${formatRp(totalSpend)}</td>
+                        <td class="py-3 px-3 text-center whitespace-nowrap">
+                            <button onclick="openEditCustomerModal('${c.id}')" class="p-1.5 rounded-lg text-amber-600 hover:bg-amber-50 mr-1"><i class="fa-solid fa-pen"></i></button>
+                            <button onclick="deleteCustomer('${c.id}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50"><i class="fa-solid fa-trash-can"></i></button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openNewCustomerModal(fromSale = false) {
+            document.getElementById('editCustomerId').value = '';
+            document.getElementById('customerFromSaleFlag').value = fromSale ? '1' : '0';
+            document.getElementById('customerModalTitle').textContent = 'Tambah Data Pelanggan';
+            document.getElementById('custCode').value = 'PLG-00' + (customers.length + 1);
+            document.getElementById('custName').value = '';
+            document.getElementById('custPhone').value = '';
+            document.getElementById('custAddress').value = '';
+            document.getElementById('customerModal').classList.remove('hidden');
+            document.getElementById('customerModal').classList.add('flex');
+        }
+
+        function openEditCustomerModal(id) {
+            const c = getCustomerById(id);
+            if (!c) return;
+            document.getElementById('editCustomerId').value = c.id;
+            document.getElementById('customerFromSaleFlag').value = '0';
+            document.getElementById('customerModalTitle').textContent = 'Edit Data Pelanggan';
+            document.getElementById('custCode').value = c.code;
+            document.getElementById('custName').value = c.name;
+            document.getElementById('custPhone').value = c.phone || '';
+            document.getElementById('custAddress').value = c.address || '';
+            document.getElementById('customerModal').classList.remove('hidden');
+            document.getElementById('customerModal').classList.add('flex');
+        }
+
+        function closeCustomerModal() {
+            document.getElementById('customerModal').classList.add('hidden');
+            document.getElementById('customerModal').classList.remove('flex');
+        }
+
+        async function handleSaveCustomer(event) {
+            event.preventDefault();
+            const id = document.getElementById('editCustomerId').value;
+            const fromSale = document.getElementById('customerFromSaleFlag').value === '1';
+            const code = document.getElementById('custCode').value.trim().toUpperCase();
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
+
+            if (id) {
+                const c = getCustomerById(id);
+                if (c) { Object.assign(c, { code, name, phone, address }); await sbUpsertCustomer(c); }
+                showToast('Data pelanggan diperbarui!');
+            } else {
+                const newCust = { id: 'c-' + Date.now(), code, name, phone, address };
+                customers.push(newCust);
+                await sbUpsertCustomer(newCust);
+                if (fromSale) {
+                    populateSaleCustomerDropdown();
+                    document.getElementById('saleCustomerSelect').value = newCust.id;
+                    onSaleCustomerChange();
+                }
+                showToast(`Pelanggan "${name}" ditambahkan!`);
+            }
+            closeCustomerModal();
+            refreshAllViews();
+        }
+
+        function deleteCustomer(id) {
+            const c = getCustomerById(id);
+            if (!c) return;
+            askConfirm(`Hapus pelanggan "${c.name}"?`, async () => {
+                customers = customers.filter(item => item.id !== id);
+                await sbDeleteCustomer(id);
+                refreshAllViews();
+                showToast('Pelanggan dihapus.');
+            });
+        }
+
+        // =========================================================================
+        // 10. MASTER SUPPLIER
+        // =========================================================================
+        function renderSuppliersTable() {
+            const q = (document.getElementById('supplierSearchInput')?.value || '').toLowerCase().trim();
+            const tbody = document.getElementById('suppliersTableBody');
+            const filtered = suppliers.filter(s => s.name.toLowerCase().includes(q) || s.code.toLowerCase().includes(q) || (s.phone && s.phone.includes(q)));
+
+            tbody.innerHTML = filtered.map(s => {
+                const supBuys = purchases.filter(b => b.supplierId === s.id);
+                const totalBuy = supBuys.reduce((sum, b) => sum + (b.qty * b.unitCost), 0);
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="py-3 px-4 font-mono font-bold text-xs text-slate-600">${s.code}</td>
+                        <td class="py-3 px-4 font-bold text-slate-900">${s.name}</td>
+                        <td class="py-3 px-3 font-mono text-xs text-slate-700">${s.phone || '-'}</td>
+                        <td class="py-3 px-3 text-xs text-slate-600">${s.address || '-'}</td>
+                        <td class="py-3 px-3 text-center font-mono font-bold text-sky-700">${supBuys.length}x</td>
+                        <td class="py-3 px-3 text-right font-mono font-bold text-slate-900">${formatRp(totalBuy)}</td>
+                        <td class="py-3 px-3 text-center whitespace-nowrap">
+                            <button onclick="openEditSupplierModal('${s.id}')" class="p-1.5 rounded-lg text-amber-600 hover:bg-amber-50 mr-1"><i class="fa-solid fa-pen"></i></button>
+                            <button onclick="deleteSupplier('${s.id}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50"><i class="fa-solid fa-trash-can"></i></button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openNewSupplierModal(fromPurchase = false) {
+            document.getElementById('editSupplierId').value = '';
+            document.getElementById('supplierFromPurchaseFlag').value = fromPurchase ? '1' : '0';
+            document.getElementById('supplierModalTitle').textContent = 'Tambah Data Supplier';
+            document.getElementById('supCode').value = 'SUP-00' + (suppliers.length + 1);
+            document.getElementById('supName').value = '';
+            document.getElementById('supPhone').value = '';
+            document.getElementById('supAddress').value = '';
+            document.getElementById('supplierModal').classList.remove('hidden');
+            document.getElementById('supplierModal').classList.add('flex');
+        }
+
+        function openEditSupplierModal(id) {
+            const s = getSupplierById(id);
+            if (!s) return;
+            document.getElementById('editSupplierId').value = s.id;
+            document.getElementById('supplierFromPurchaseFlag').value = '0';
+            document.getElementById('supplierModalTitle').textContent = 'Edit Data Supplier';
+            document.getElementById('supCode').value = s.code;
+            document.getElementById('supName').value = s.name;
+            document.getElementById('supPhone').value = s.phone || '';
+            document.getElementById('supAddress').value = s.address || '';
+            document.getElementById('supplierModal').classList.remove('hidden');
+            document.getElementById('supplierModal').classList.add('flex');
+        }
+
+        function closeSupplierModal() {
+            document.getElementById('supplierModal').classList.add('hidden');
+            document.getElementById('supplierModal').classList.remove('flex');
+        }
+
+        async function handleSaveSupplier(event) {
+            event.preventDefault();
+            const id = document.getElementById('editSupplierId').value;
+            const fromPurchase = document.getElementById('supplierFromPurchaseFlag').value === '1';
+            const code = document.getElementById('supCode').value.trim().toUpperCase();
+            const name = document.getElementById('supName').value.trim();
+            const phone = document.getElementById('supPhone').value.trim();
+            const address = document.getElementById('supAddress').value.trim();
+
+            if (id) {
+                const s = getSupplierById(id);
+                if (s) { Object.assign(s, { code, name, phone, address }); await sbUpsertSupplier(s); }
+                showToast('Data supplier diperbarui!');
+            } else {
+                const newSup = { id: 'sup-' + Date.now(), code, name, phone, address };
+                suppliers.push(newSup);
+                await sbUpsertSupplier(newSup);
+                if (fromPurchase) {
+                    populatePurchaseSupplierDropdown();
+                    document.getElementById('purchaseSupplierSelect').value = newSup.id;
+                }
+                showToast(`Supplier "${name}" ditambahkan!`);
+            }
+            closeSupplierModal();
+            refreshAllViews();
+        }
+
+        function deleteSupplier(id) {
+            const s = getSupplierById(id);
+            if (!s) return;
+            askConfirm(`Hapus supplier "${s.name}"?`, async () => {
+                suppliers = suppliers.filter(item => item.id !== id);
+                await sbDeleteSupplier(id);
+                refreshAllViews();
+                showToast('Supplier dihapus.');
+            });
+        }
+
+        // =========================================================================
+        // 11. BACKUP LOKAL PC & EKSPOR CSV
         // =========================================================================
         function saveDatabaseToPC() {
-            const payload = {
-                app: 'ScentPOS_UMKM_Database',
-                savedAt: new Date().toISOString(),
-                products,
-                sales,
-                purchases
-            };
+            const payload = { app: 'ScentPOS_UMKM_5Tables', savedAt: new Date().toISOString(), customers, suppliers, products, sales, purchases };
             const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `Database_Penjualan_Parfum_${todayStr}.json`;
+            a.download = `Database_Parfum_5Tabel_${todayStr}.json`;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
-
-            if (!supabaseClient) {
-                document.getElementById('dbStatusBadge').innerHTML = `<i class="fa-solid fa-check-circle mr-1"></i> Tersimpan di PC (${new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })})`;
-            }
-            showToast('Database berhasil disimpan ke folder Download PC Anda (.json)!');
+            showToast('Backup 5 tabel berhasil disimpan ke PC (.json)!');
         }
 
         function loadDatabaseFromPC(event) {
             const file = event.target.files[0];
             if (!file) return;
-
             const reader = new FileReader();
             reader.onload = async function(e) {
                 try {
                     const parsed = JSON.parse(e.target.result);
-                    if (Array.isArray(parsed.products) && Array.isArray(parsed.sales) && Array.isArray(parsed.purchases)) {
+                    if (Array.isArray(parsed.products) && Array.isArray(parsed.sales)) {
+                        if (Array.isArray(parsed.customers)) customers = parsed.customers;
+                        if (Array.isArray(parsed.suppliers)) suppliers = parsed.suppliers;
                         products = parsed.products;
                         sales = parsed.sales;
-                        purchases = parsed.purchases;
+                        purchases = parsed.purchases || [];
                         if (supabaseClient) await syncAllInitialDataToSupabase();
                         refreshAllViews();
                         showToast(`Database "${file.name}" berhasil dimuat!`);
-                    } else {
-                        showToast('Format file JSON tidak sesuai dengan database ScentPOS.');
                     }
                 } catch (err) {
-                    showToast('Gagal membaca file JSON. Pastikan file tidak rusak.');
+                    showToast('Gagal membaca file JSON.');
                 }
                 event.target.value = '';
             };
@@ -1890,16 +1980,14 @@
         }
 
         function exportReportCSV() {
-            let csv = 'TANGGAL,NAMA_CUSTOMER,NO_TELEPON,KODE_SKU,NAMA_PARFUM,KEMASAN_ML,BIBIT_PER_BTL_ML,QTY_BOTOL,HARGA_JUAL,HPP_PER_BTL,TOTAL_OMZET,EST_LABA,CATATAN\n';
+            let csv = 'TANGGAL,KODE_PELANGGAN,NAMA_PELANGGAN,NO_TELEPON,KODE_BARANG,NAMA_BARANG,KEMASAN_ML,QTY_BOTOL,HARGA_JUAL,TOTAL_OMZET,EST_LABA\n';
             sales.forEach(s => {
                 const p = getProductById(s.productId);
-                const sku = p ? p.sku : '-';
-                const name = p ? p.name.replace(/,/g, ' ') : 'Produk Dihapus';
+                const c = getCustomerById(s.customerId);
                 const total = s.qty * s.unitPrice;
                 const profit = s.qty * (s.unitPrice - (s.unitCost || 0));
-                csv += `${s.date},"${s.customer}","${s.phone || ''}",${sku},"${name}",${s.packagingMl || 30},${s.bibitMlPerBottle || 15},${s.qty},${s.unitPrice},${s.unitCost || 0},${total},${profit},"${s.note || ''}"\n`;
+                csv += `${s.date},${c ? c.code : '-'},"${c ? c.name : 'Umum'}","${c ? c.phone : ''}",${p ? p.sku : '-'},"${p ? p.name : ''}",${s.packagingMl || 30},${s.qty},${s.unitPrice},${total},${profit}\n`;
             });
-
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -1909,17 +1997,13 @@
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            showToast('Laporan penjualan CSV berhasil diekspor ke PC!');
+            showToast('Laporan CSV berhasil diekspor!');
         }
 
-        // =========================================================================
-        // 10. BOOTSTRAP ON LOAD
-        // =========================================================================
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('saleDate').value = todayStr;
             document.getElementById('purchaseDate').value = todayStr;
             refreshAllViews();
-
             if (DEFAULT_SUPABASE_URL && DEFAULT_SUPABASE_ANON_KEY) {
                 initSupabaseConnection(DEFAULT_SUPABASE_URL, DEFAULT_SUPABASE_ANON_KEY, true);
             }
