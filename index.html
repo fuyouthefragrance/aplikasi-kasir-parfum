@@ -998,7 +998,13 @@
                     showToast('SDK Supabase gagal dimuat.');
                     return;
                 }
-                supabaseClient = window.supabase.createClient(url, key);
+                const clientOptions = key.startsWith('sb_publishable_')
+                    ? {
+                        auth: { persistSession: false, autoRefreshToken: false },
+                        global: { headers: { apikey: key } }
+                    }
+                    : {};
+                supabaseClient = window.supabase.createClient(url, key, clientOptions);
                 sbConfig = { url, key };
 
                 const { data: dbProd, error: eProd } = await supabaseClient.from('products').select('*').order('sku', { ascending: true });
