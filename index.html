@@ -407,18 +407,18 @@
                             </div>
                             <div>
                                 <label class="block font-semibold text-slate-700 mb-1">Takaran Bibit (ml / Botol)</label>
-                                <input type="number" id="saleBibitMlPerBottle" min="1" step="0.5" value="15" oninput="recalcSaleUnitHppAndPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold text-right focus:outline-none focus:ring-2 focus:ring-emerald-500" title="Isi bibit murni per botol (misal 1:1 = setengah volume kemasan)">
+                                <input type="number" id="saleBibitMlPerBottle" min="0.5" step="any" value="15" oninput="recalcSaleUnitHppAndPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold text-right focus:outline-none focus:ring-2 focus:ring-emerald-500" title="Isi bibit murni per botol (misal 1:1 = setengah volume kemasan)">
                             </div>
                         </div>
 
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label class="block font-semibold text-slate-700 mb-1">Jumlah Botol (Qty) *</label>
-                                <input type="number" id="saleQty" min="1" value="1" required oninput="updateSalePreviewTotal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold text-right focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <input type="number" id="saleQty" min="1" step="1" value="1" required oninput="updateSalePreviewTotal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold text-right focus:outline-none focus:ring-2 focus:ring-emerald-500">
                             </div>
                             <div>
                                 <label class="block font-semibold text-slate-700 mb-1">Harga Jual / Botol (Rp) *</label>
-                                <input type="number" id="salePrice" min="0" step="500" required oninput="updateSalePreviewTotal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold text-right focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <input type="number" id="salePrice" min="0" step="any" required oninput="updateSalePreviewTotal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold text-right focus:outline-none focus:ring-2 focus:ring-emerald-500">
                             </div>
                         </div>
 
@@ -531,11 +531,11 @@
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label class="block font-semibold text-slate-700 mb-1">Volume Masuk (ml) *</label>
-                                <input type="number" id="purchaseQty" min="1" step="10" value="100" required oninput="updatePurchasePreviewTotal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold text-right focus:outline-none focus:ring-2 focus:ring-sky-500">
+                                <input type="number" id="purchaseQty" min="1" step="any" value="100" required oninput="updatePurchasePreviewTotal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold text-right focus:outline-none focus:ring-2 focus:ring-sky-500">
                             </div>
                             <div>
                                 <label class="block font-semibold text-slate-700 mb-1">Harga Beli / ml (Rp) *</label>
-                                <input type="number" id="purchaseCost" min="0" step="10" required oninput="updatePurchasePreviewTotal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold text-right focus:outline-none focus:ring-2 focus:ring-sky-500">
+                                <input type="number" id="purchaseCost" min="0" step="any" required oninput="updatePurchasePreviewTotal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold text-right focus:outline-none focus:ring-2 focus:ring-sky-500">
                             </div>
                         </div>
 
@@ -723,7 +723,7 @@
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block font-semibold text-slate-700 mb-1">HPP Bibit / ml (Rp) *</label>
-                        <input type="number" id="prodCostPerMl" min="0" step="10" required value="500" oninput="syncModalCost100Ml()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold text-right">
+                        <input type="number" id="prodCostPerMl" min="0" step="any" required value="500" oninput="syncModalCost100Ml()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold text-right">
                     </div>
                     <div>
                         <label class="block font-semibold text-slate-700 mb-1">Setara Harga / 100ml</label>
@@ -733,11 +733,11 @@
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block font-semibold text-slate-700 mb-1">Sisa Stok Awal (ml) *</label>
-                        <input type="number" id="prodStock" min="0" step="10" required value="250" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-right">
+                        <input type="number" id="prodStock" min="0" step="any" required value="250" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-right">
                     </div>
                     <div>
                         <label class="block font-semibold text-slate-700 mb-1">Batas Warning Menipis (ml) *</label>
-                        <input type="number" id="prodMinStock" min="5" step="5" required value="80" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-right">
+                        <input type="number" id="prodMinStock" min="0" step="any" required value="80" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-right">
                     </div>
                 </div>
                 <div class="pt-3 border-t border-slate-200 flex justify-end gap-2">
@@ -1629,7 +1629,7 @@
             const date = document.getElementById('purchaseDate').value || todayStr;
             const supplier = document.getElementById('purchaseSupplier').value.trim() || 'Supplier Umum';
             const productId = document.getElementById('purchaseProductSelect').value;
-            const qty = parseInt(document.getElementById('purchaseQty').value, 10) || 0;
+            const qty = Number(document.getElementById('purchaseQty').value) || 0;
             const unitCost = Number(document.getElementById('purchaseCost').value) || 0;
             const note = document.getElementById('purchaseNote').value.trim();
 
@@ -1801,8 +1801,8 @@
             const name = document.getElementById('prodName').value.trim();
             const category = document.getElementById('prodCategory').value;
             const costPerMl = Number(document.getElementById('prodCostPerMl').value) || 0;
-            const stock = parseInt(document.getElementById('prodStock').value, 10) || 0;
-            const minStock = parseInt(document.getElementById('prodMinStock').value, 10) || 50;
+            const stock = Number(document.getElementById('prodStock').value) || 0;
+            const minStock = Number(document.getElementById('prodMinStock').value) || 50;
 
             if (id) {
                 const p = getProductById(id);
