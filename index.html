@@ -1046,12 +1046,16 @@
                 const { data: dbSales, error: eSales } = await supabaseClient.from('sales').select('*').order('created_at', { ascending: false });
                 if (eSales) throw new Error(`Tabel sales: ${eSales.message}`);
                 if (dbSales.length === 0 && seedIfEmpty) {
-                    await supabaseClient.from('sales').upsert(sales.map(s => ({
-                        id: s.id, date: s.date, customer_id: s.customerId,
-                        product_id: s.productId, packaging_ml: s.packagingMl,
-                        bibit_ml_per_bottle: s.bibitMlPerBottle, qty: s.qty,
-                        unit_price: s.unitPrice, unit_cost: s.unitCost, note: s.note
-                    })));
+                    await supabaseClient.from('sales').upsert(sales.map(s => {
+                        const cust = getCustomerById(s.customerId);
+                        return {
+                            id: s.id, date: s.date, customer_id: s.customerId,
+                            customer: cust ? cust.name : 'Pelanggan Umum',
+                            product_id: s.productId, packaging_ml: s.packagingMl,
+                            bibit_ml_per_bottle: s.bibitMlPerBottle, qty: s.qty,
+                            unit_price: s.unitPrice, unit_cost: s.unitCost, note: s.note
+                        };
+                    }));
                 } else if (dbSales && dbSales.length > 0) {
                     sales = dbSales.map(r => ({
                         id: r.id, date: r.date, customerId: r.customer_id || 'c1',
@@ -1066,10 +1070,14 @@
                 const { data: dbBuy, error: eBuy } = await supabaseClient.from('purchases').select('*').order('created_at', { ascending: false });
                 if (eBuy) throw new Error(`Tabel purchases: ${eBuy.message}`);
                 if (dbBuy.length === 0 && seedIfEmpty) {
-                    await supabaseClient.from('purchases').upsert(purchases.map(b => ({
-                        id: b.id, date: b.date, supplier_id: b.supplierId, product_id: b.productId,
-                        qty: b.qty, unit_cost: b.unitCost, note: b.note
-                    })));
+                    await supabaseClient.from('purchases').upsert(purchases.map(b => {
+                        const sup = getSupplierById(b.supplierId);
+                        return {
+                            id: b.id, date: b.date, supplier_id: b.supplierId,
+                            supplier: sup ? sup.name : 'Supplier',
+                            product_id: b.productId, qty: b.qty, unit_cost: b.unitCost, note: b.note
+                        };
+                    }));
                 } else if (dbBuy && dbBuy.length > 0) {
                     purchases = dbBuy.map(r => ({
                         id: r.id, date: r.date, supplierId: r.supplier_id || 'sup1',
@@ -1101,17 +1109,25 @@
                 cost_per_ml: p.costPerMl, stock: p.stock, min_stock: p.minStock
             })));
             if (e3) throw e3;
-            const { error: e4 } = await supabaseClient.from('sales').upsert(sales.map(s => ({
-                id: s.id, date: s.date, customer_id: s.customerId,
-                product_id: s.productId, packaging_ml: s.packagingMl,
-                bibit_ml_per_bottle: s.bibitMlPerBottle, qty: s.qty,
-                unit_price: s.unitPrice, unit_cost: s.unitCost, note: s.note
-            })));
+            const { error: e4 } = await supabaseClient.from('sales').upsert(sales.map(s => {
+                const cust = getCustomerById(s.customerId);
+                return {
+                    id: s.id, date: s.date, customer_id: s.customerId,
+                    customer: cust ? cust.name : 'Pelanggan Umum',
+                    product_id: s.productId, packaging_ml: s.packagingMl,
+                    bibit_ml_per_bottle: s.bibitMlPerBottle, qty: s.qty,
+                    unit_price: s.unitPrice, unit_cost: s.unitCost, note: s.note
+                };
+            }));
             if (e4) throw e4;
-            const { error: e5 } = await supabaseClient.from('purchases').upsert(purchases.map(b => ({
-                id: b.id, date: b.date, supplier_id: b.supplierId, product_id: b.productId,
-                qty: b.qty, unit_cost: b.unitCost, note: b.note
-            })));
+            const { error: e5 } = await supabaseClient.from('purchases').upsert(purchases.map(b => {
+                const sup = getSupplierById(b.supplierId);
+                return {
+                    id: b.id, date: b.date, supplier_id: b.supplierId,
+                    supplier: sup ? sup.name : 'Supplier',
+                    product_id: b.productId, qty: b.qty, unit_cost: b.unitCost, note: b.note
+                };
+            }));
             if (e5) throw e5;
         }
 
@@ -1160,8 +1176,10 @@
         }
         async function sbUpsertSale(s) {
             if (!supabaseClient) return;
+            const cust = getCustomerById(s.customerId);
             const { error } = await supabaseClient.from('sales').upsert({
                 id: s.id, date: s.date, customer_id: s.customerId,
+                customer: cust ? cust.name : 'Pelanggan Umum',
                 product_id: s.productId, packaging_ml: s.packagingMl,
                 bibit_ml_per_bottle: s.bibitMlPerBottle, qty: s.qty,
                 unit_price: s.unitPrice, unit_cost: s.unitCost, note: s.note
@@ -1175,9 +1193,11 @@
         }
         async function sbInsertPurchase(b) {
             if (!supabaseClient) return;
+            const sup = getSupplierById(b.supplierId);
             const { error } = await supabaseClient.from('purchases').upsert({
-                id: b.id, date: b.date, supplier_id: b.supplierId, product_id: b.productId,
-                qty: b.qty, unit_cost: b.unitCost, note: b.note
+                id: b.id, date: b.date, supplier_id: b.supplierId,
+                supplier: sup ? sup.name : 'Supplier',
+                product_id: b.productId, qty: b.qty, unit_cost: b.unitCost, note: b.note
             });
             if (error) showToast(`Error simpan pembelian ke cloud: ${error.message}`);
         }
