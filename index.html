@@ -1484,8 +1484,132 @@
             }
             selectEl.innerHTML = `<option value="">-- Pilih Barang (Bibit Parfum) --</option>` +
                 filtered.map(p => `<option value="${p.id}">[${p.sku}] ${p.name} — Stok: ${p.stock} ml (${formatRp(p.costPerMl)}/ml)</option>`).join('');
-            if (filtered.some(p => p.id === currentSelected)) selectEl.value = currentSelected;
+            if (filtered.some(p => p.id === currentSelected)) {
+                selectEl.value = currentSelected;
+            } else {
+                selectEl.value = '';
+            }
             onSaleProductChange(false);
+        }
+
+        function filterSaleProductDropdown() {
+            populateSaleProductDropdown();
+            onSaleProductChange(false);
+        }
+
+        function onSalePackagingChange() {
+            const pkgRaw = document.getElementById('salePackaging').value;
+            if (!pkgRaw) {
+                document.getElementById('saleBibitMlPerBottle').value = 0;
+                document.getElementById('salePrice').value = 0;
+                updateSalePreviewTotal();
+                return;
+            }
+            const pkgMl = parseInt(pkgRaw, 10) || 30;
+            const cfg = packagingConfigs[pkgMl] || packagingConfigs[30];
+            document.getElementById('saleBibitMlPerBottle').value = cfg.defaultBibitMl;
+            document.getElementById('salePrice').value = cfg.defaultSellPrice;
+            updateSalePreviewTotal();
+        }
+
+        function onSaleProductChange(overrideDefaults = true) {
+            const prod = getProductById(document.getElementById('saleProductSelect').value);
+            const infoEl = document.getElementById('saleSelectedProductInfo');
+            const isEditing = document.getElementById('editSaleId').value !== '';
+            if (!prod) {
+                infoEl.innerHTML = '';
+                updateSalePreviewTotal();
+                return;
+            }
+            infoEl.innerHTML = `
+                <span>Sisa Stok: <strong class="${prod.stock <= prod.minStock ? 'text-rose-600' : 'text-emerald-700'}">${prod.stock} ml</strong></span>
+                <span>HPP Bibit: <strong class="text-slate-900">${formatRp(prod.costPerMl)} / ml</strong></span>
+            `;
+            if (overrideDefaults && !isEditing && document.getElementById('salePackaging').value) {
+                onSalePackagingChange();
+            } else {
+                updateSalePreviewTotal();
+            }
+        }
+
+        function updateSalePreviewTotal() {
+            const prod = getProductById(document.getElementById('saleProductSelect').value);
+            const pkgRaw = document.getElementById('salePackaging').value;
+            const pkgMl = parseInt(pkgRaw, 10) || 30;
+            const bibitPerBottle = Number(document.getElementById('saleBibitMlPerBottle').value) || 0;
+            const qty = Number(document.getElementById('saleQty').value) || 0;
+            const price = Number(document.getElementById('salePrice').value) || 0;
+
+            if (!prod || !pkgRaw) {
+                document.getElementById('salePreviewHppDetail').textContent = 'HPP/btl: Rp 0';
+                document.getElementById('salePreviewMlUsed').textContent = `Potong Stok: ${qty * bibitPerBottle} ml`;
+                document.getElementById('salePreviewTotal').textContent = formatRp(qty * price);
+                document.getElementById('salePreviewProfit').textContent = 'Est. Laba: Rp 0';
+                validateSaleFormState();
+                return;
+            }
+
+            const hpp = calculateBottleHpp(prod, pkgMl, bibitPerBottle);
+            document.getElementById('salePreviewHppDetail').textContent = `HPP/btl: ${formatRp(hpp.totalUnitHpp)} (Bibit ${formatRp(hpp.bibitCost)} + Botol ${formatRp(hpp.extraCost)})`;
+            document.getElementById('salePreviewMlUsed').textContent = `Potong Stok: ${qty * bibitPerBottle} ml`;
+            document.getElementById('salePreviewTotal').textContent = formatRp(qty * price);
+            document.getElementById('salePreviewProfit').textContent = `Est. Laba: ${formatRp(qty * (price - hpp.totalUnitHpp))}`;
+            validateSaleFormState();
+        }
+
+        async function handleSaveSale(event) {
+            event.preventDefault();
+            const editId = document.getElementById('editSaleId').value;
+            const date = document.getElementById('saleDate').value || todayStr;
+            const customerId = document.getElementById('saleCustomerSelect').value;
+            const productId = document.getElementById('saleProductSelect').value;
+            const packagingMl = parseInt(document.getElementById('salePackaging').value, 10) || 30;
+            const bibitMlPerBottle = Number(document.getElementById('saleBibitMlPerBottle').value) || 0;
+            const qty = parseInt(document.getElementById('saleQty').value, 10) || 0;
+            const unitPrice = Number(document.getElementById('salePrice').value) || 0;
+            const note = document.getElementById('saleNote').value.trim();
+
+            const prod = getProductById(productId);
+            if (!prod || qty <= 0) return;
+
+            const totalMlNeeded = qty * bibitMlPerBottle;
+            const hppInfo = calculateBottleHpp(prod, packagingMl, bibitMlPerBottle);
+
+            if (editId) {
+                const oldSale = sales.find(s => s.id === editId);
+                if (!oldSale) return;
+                const oldProd = getProductById(oldSale.productId);
+                const oldTotalMl = oldSale.qty * (oldSale.bibitMlPerBottle || 0);
+                if (oldProd) oldProd.stock += oldTotalMl;
+
+                if (prod.stock < totalMlNeeded) {
+                    if (oldProd) oldProd.stock -= oldTotalMl;
+                    showToast(`Stok ${prod.name} tidak cukup (sisa ${prod.stock} ml)!`);
+                    return;
+                }
+
+                prod.stock -= totalMlNeeded;
+                Object.assign(oldSale, { date, customerId, productId, packagingMl, bibitMlPerBottle, qty, unitPrice, unitCost: hppInfo.totalUnitHpp, note });
+
+                if (oldProd && oldProd.id !== prod.id) await sbUpsertProduct(oldProd);
+                await sbUpsertProduct(prod);
+                await sbUpsertSale(oldSale);
+                showToast('Transaksi penjualan diperbarui!');
+            } else {
+                if (prod.stock < totalMlNeeded) {
+                    showToast(`Stok ${prod.name} tidak cukup! Butuh ${totalMlNeeded} ml, sisa ${prod.stock} ml.`);
+                    return;
+                }
+                prod.stock -= totalMlNeeded;
+                const newSale = { id: 'sale-' + Date.now(), date, customerId, productId, packagingMl, bibitMlPerBottle, qty, unitPrice, unitCost: hppInfo.totalUnitHpp, note };
+                sales.unshift(newSale);
+                await sbUpsertProduct(prod);
+                await sbUpsertSale(newSale);
+                showToast(`Penjualan ${prod.name} (-${totalMlNeeded} ml) berhasil disimpan!`);
+            }
+
+            refreshAllViews();
+            resetSaleForm();
         }
 
         function filterSaleProductDropdown() {
