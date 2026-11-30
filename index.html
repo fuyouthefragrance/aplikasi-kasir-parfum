@@ -701,7 +701,12 @@
                     <textarea id="sbKeyInput" rows="3" required placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
                 </div>
                 <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                    <button type="button" id="btnDisconnectSupabase" onclick="disconnectSupabase()" class="hidden px-3 py-2 rounded-xl text-rose-600 hover:bg-rose-50 text-xs font-bold">Putuskan Koneksi</button>
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="btnDisconnectSupabase" onclick="disconnectSupabase()" class="hidden px-3 py-2 rounded-xl text-rose-600 hover:bg-rose-50 text-xs font-bold">Putuskan</button>
+                        <button type="button" id="btnPushAllToCloud" onclick="manualPushAllToCloud()" class="hidden px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold flex items-center gap-1">
+                            <i class="fa-solid fa-upload"></i> Push Semua Data Lokal ke Cloud
+                        </button>
+                    </div>
                     <div class="flex items-center gap-2 ml-auto">
                         <button type="button" onclick="closeSupabaseModal()" class="px-4 py-2 rounded-xl text-slate-600 hover:bg-slate-100 font-semibold">Batal</button>
                         <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow flex items-center gap-1.5">
@@ -944,12 +949,29 @@
             document.getElementById('sbUrlInput').value = sbConfig.url || '';
             document.getElementById('sbKeyInput').value = sbConfig.key || '';
             const discBtn = document.getElementById('btnDisconnectSupabase');
-            if (supabaseClient) discBtn.classList.remove('hidden');
-            else discBtn.classList.add('hidden');
+            const pushBtn = document.getElementById('btnPushAllToCloud');
+            if (supabaseClient) {
+                discBtn.classList.remove('hidden');
+                pushBtn.classList.remove('hidden');
+            } else {
+                discBtn.classList.add('hidden');
+                pushBtn.classList.add('hidden');
+            }
 
             const m = document.getElementById('supabaseModal');
             m.classList.remove('hidden');
             m.classList.add('flex');
+        }
+
+        async function manualPushAllToCloud() {
+            if (!supabaseClient) return;
+            try {
+                await syncAllInitialDataToSupabase();
+                closeSupabaseModal();
+                showToast('Seluruh data (5 tabel) berhasil dikirim ke Supabase!');
+            } catch (err) {
+                showToast(`Gagal push data: ${err.message}`);
+            }
         }
 
         function closeSupabaseModal() {
@@ -978,7 +1000,7 @@
                 supabaseClient = window.supabase.createClient(url, key);
                 sbConfig = { url, key };
 
-                // Cek ke-5 tabel
+                // Cek ke-5 tabel secara independen
                 const { data: dbProd, error: eProd } = await supabaseClient.from('products').select('*').order('sku', { ascending: true });
                 if (eProd) throw new Error(`Tabel products: ${eProd.message}`);
 
@@ -988,48 +1010,79 @@
                 const { data: dbSup, error: eSup } = await supabaseClient.from('suppliers').select('*').order('code', { ascending: true });
                 if (eSup) throw new Error(`Tabel suppliers: ${eSup.message}`);
 
-                if (dbProd.length === 0 && dbCust.length === 0 && seedIfEmpty) {
-                    await syncAllInitialDataToSupabase();
-                } else {
-                    if (dbCust.length > 0) customers = dbCust;
-                    if (dbSup.length > 0) suppliers = dbSup;
-                    if (dbProd.length > 0) {
-                        products = dbProd.map(r => ({
-                            id: r.id, sku: r.sku, name: r.name, category: r.category,
-                            costPerMl: Number(r.cost_per_ml) || 0,
-                            stock: Number(r.stock) || 0,
-                            minStock: Number(r.min_stock) || 50
-                        }));
-                    }
+                // 1. Sinkronkan Customers (Jika di cloud masih kosong, unggah lokal; jika sudah ada, gabung/ambil)
+                if (dbCust.length === 0 && seedIfEmpty) {
+                    const { error: errUpCust } = await supabaseClient.from('customers').upsert(customers);
+                    if (errUpCust) throw new Error(`Insert customers: ${errUpCust.message}`);
+                } else if (dbCust.length > 0) {
+                    customers = dbCust;
+                }
 
-                    const { data: dbSales, error: eSales } = await supabaseClient.from('sales').select('*').order('created_at', { ascending: false });
-                    if (eSales) throw new Error(`Tabel sales: ${eSales.message}`);
-                    if (dbSales && dbSales.length > 0) {
-                        sales = dbSales.map(r => ({
-                            id: r.id, date: r.date, customerId: r.customer_id || 'c1',
-                            productId: r.product_id, packagingMl: Number(r.packaging_ml) || 30,
-                            bibitMlPerBottle: Number(r.bibit_ml_per_bottle) || 15,
-                            qty: Number(r.qty) || 1, unitPrice: Number(r.unit_price) || 0,
-                            unitCost: Number(r.unit_cost) || 0, note: r.note || ''
-                        }));
-                    }
+                // 2. Sinkronkan Suppliers (Jika di cloud masih kosong, unggah lokal termasuk tambahan baru!)
+                if (dbSup.length === 0 && seedIfEmpty) {
+                    const { error: errUpSup } = await supabaseClient.from('suppliers').upsert(suppliers);
+                    if (errUpSup) throw new Error(`Insert suppliers: ${errUpSup.message}`);
+                } else if (dbSup.length > 0) {
+                    suppliers = dbSup;
+                }
 
-                    const { data: dbBuy, error: eBuy } = await supabaseClient.from('purchases').select('*').order('created_at', { ascending: false });
-                    if (eBuy) throw new Error(`Tabel purchases: ${eBuy.message}`);
-                    if (dbBuy && dbBuy.length > 0) {
-                        purchases = dbBuy.map(r => ({
-                            id: r.id, date: r.date, supplierId: r.supplier_id || 'sup1',
-                            productId: r.product_id, qty: Number(r.qty) || 0,
-                            unitCost: Number(r.unit_cost) || 0, note: r.note || ''
-                        }));
-                    }
+                // 3. Sinkronkan Products
+                if (dbProd.length === 0 && seedIfEmpty) {
+                    const { error: errUpProd } = await supabaseClient.from('products').upsert(products.map(p => ({
+                        id: p.id, sku: p.sku, name: p.name, category: p.category,
+                        cost_per_ml: p.costPerMl, stock: p.stock, min_stock: p.minStock
+                    })));
+                    if (errUpProd) throw new Error(`Insert products: ${errUpProd.message}`);
+                } else if (dbProd.length > 0) {
+                    products = dbProd.map(r => ({
+                        id: r.id, sku: r.sku, name: r.name, category: r.category,
+                        costPerMl: Number(r.cost_per_ml) || 0,
+                        stock: Number(r.stock) || 0,
+                        minStock: Number(r.min_stock) || 50
+                    }));
+                }
+
+                // 4. Sinkronkan Sales
+                const { data: dbSales, error: eSales } = await supabaseClient.from('sales').select('*').order('created_at', { ascending: false });
+                if (eSales) throw new Error(`Tabel sales: ${eSales.message}`);
+                if (dbSales.length === 0 && seedIfEmpty) {
+                    await supabaseClient.from('sales').upsert(sales.map(s => ({
+                        id: s.id, date: s.date, customer_id: s.customerId,
+                        product_id: s.productId, packaging_ml: s.packagingMl,
+                        bibit_ml_per_bottle: s.bibitMlPerBottle, qty: s.qty,
+                        unit_price: s.unitPrice, unit_cost: s.unitCost, note: s.note
+                    })));
+                } else if (dbSales && dbSales.length > 0) {
+                    sales = dbSales.map(r => ({
+                        id: r.id, date: r.date, customerId: r.customer_id || 'c1',
+                        productId: r.product_id, packagingMl: Number(r.packaging_ml) || 30,
+                        bibitMlPerBottle: Number(r.bibit_ml_per_bottle) || 15,
+                        qty: Number(r.qty) || 1, unitPrice: Number(r.unit_price) || 0,
+                        unitCost: Number(r.unit_cost) || 0, note: r.note || ''
+                    }));
+                }
+
+                // 5. Sinkronkan Purchases
+                const { data: dbBuy, error: eBuy } = await supabaseClient.from('purchases').select('*').order('created_at', { ascending: false });
+                if (eBuy) throw new Error(`Tabel purchases: ${eBuy.message}`);
+                if (dbBuy.length === 0 && seedIfEmpty) {
+                    await supabaseClient.from('purchases').upsert(purchases.map(b => ({
+                        id: b.id, date: b.date, supplier_id: b.supplierId, product_id: b.productId,
+                        qty: b.qty, unit_cost: b.unitCost, note: b.note
+                    })));
+                } else if (dbBuy && dbBuy.length > 0) {
+                    purchases = dbBuy.map(r => ({
+                        id: r.id, date: r.date, supplierId: r.supplier_id || 'sup1',
+                        productId: r.product_id, qty: Number(r.qty) || 0,
+                        unitCost: Number(r.unit_cost) || 0, note: r.note || ''
+                    }));
                 }
 
                 document.getElementById('dbStatusBadge').className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/50';
                 document.getElementById('dbStatusBadge').innerHTML = `<i class="fa-solid fa-cloud-check mr-1"></i> Cloud 5 Tabel Aktif`;
                 document.getElementById('supabaseBtnLabel').textContent = 'Supabase Terhubung';
                 refreshAllViews();
-                showToast('Terhubung ke Cloud Supabase (5 Tabel Relasional Aktif)!');
+                showToast('Terhubung ke Cloud Supabase (5 Tabel Tersinkronisasi)!');
             } catch (err) {
                 console.error(err);
                 supabaseClient = null;
@@ -1039,22 +1092,27 @@
 
         async function syncAllInitialDataToSupabase() {
             if (!supabaseClient) return;
-            await supabaseClient.from('customers').upsert(customers);
-            await supabaseClient.from('suppliers').upsert(suppliers);
-            await supabaseClient.from('products').upsert(products.map(p => ({
+            const { error: e1 } = await supabaseClient.from('customers').upsert(customers);
+            if (e1) throw e1;
+            const { error: e2 } = await supabaseClient.from('suppliers').upsert(suppliers);
+            if (e2) throw e2;
+            const { error: e3 } = await supabaseClient.from('products').upsert(products.map(p => ({
                 id: p.id, sku: p.sku, name: p.name, category: p.category,
                 cost_per_ml: p.costPerMl, stock: p.stock, min_stock: p.minStock
             })));
-            await supabaseClient.from('sales').upsert(sales.map(s => ({
+            if (e3) throw e3;
+            const { error: e4 } = await supabaseClient.from('sales').upsert(sales.map(s => ({
                 id: s.id, date: s.date, customer_id: s.customerId,
                 product_id: s.productId, packaging_ml: s.packagingMl,
                 bibit_ml_per_bottle: s.bibitMlPerBottle, qty: s.qty,
                 unit_price: s.unitPrice, unit_cost: s.unitCost, note: s.note
             })));
-            await supabaseClient.from('purchases').upsert(purchases.map(b => ({
+            if (e4) throw e4;
+            const { error: e5 } = await supabaseClient.from('purchases').upsert(purchases.map(b => ({
                 id: b.id, date: b.date, supplier_id: b.supplierId, product_id: b.productId,
                 qty: b.qty, unit_cost: b.unitCost, note: b.note
             })));
+            if (e5) throw e5;
         }
 
         function disconnectSupabase() {
@@ -1066,37 +1124,68 @@
             showToast('Koneksi cloud diputus.');
         }
 
-        // Cloud CRUD Helpers
-        async function sbUpsertCustomer(c) { if (supabaseClient) await supabaseClient.from('customers').upsert(c); }
-        async function sbDeleteCustomer(id) { if (supabaseClient) await supabaseClient.from('customers').delete().eq('id', id); }
-        async function sbUpsertSupplier(s) { if (supabaseClient) await supabaseClient.from('suppliers').upsert(s); }
-        async function sbDeleteSupplier(id) { if (supabaseClient) await supabaseClient.from('suppliers').delete().eq('id', id); }
+        // Cloud CRUD Helpers dengan pelacakan error
+        async function sbUpsertCustomer(c) {
+            if (!supabaseClient) return;
+            const { error } = await supabaseClient.from('customers').upsert(c);
+            if (error) showToast(`Error simpan pelanggan ke cloud: ${error.message}`);
+        }
+        async function sbDeleteCustomer(id) {
+            if (!supabaseClient) return;
+            const { error } = await supabaseClient.from('customers').delete().eq('id', id);
+            if (error) showToast(`Error hapus pelanggan: ${error.message}`);
+        }
+        async function sbUpsertSupplier(s) {
+            if (!supabaseClient) return;
+            const { error } = await supabaseClient.from('suppliers').upsert(s);
+            if (error) showToast(`Error simpan supplier ke cloud: ${error.message}`);
+        }
+        async function sbDeleteSupplier(id) {
+            if (!supabaseClient) return;
+            const { error } = await supabaseClient.from('suppliers').delete().eq('id', id);
+            if (error) showToast(`Error hapus supplier: ${error.message}`);
+        }
         async function sbUpsertProduct(p) {
             if (!supabaseClient) return;
-            await supabaseClient.from('products').upsert({
+            const { error } = await supabaseClient.from('products').upsert({
                 id: p.id, sku: p.sku, name: p.name, category: p.category,
                 cost_per_ml: p.costPerMl, stock: p.stock, min_stock: p.minStock
             });
+            if (error) showToast(`Error simpan barang ke cloud: ${error.message}`);
         }
-        async function sbDeleteProduct(id) { if (supabaseClient) await supabaseClient.from('products').delete().eq('id', id); }
+        async function sbDeleteProduct(id) {
+            if (!supabaseClient) return;
+            const { error } = await supabaseClient.from('products').delete().eq('id', id);
+            if (error) showToast(`Error hapus barang: ${error.message}`);
+        }
         async function sbUpsertSale(s) {
             if (!supabaseClient) return;
-            await supabaseClient.from('sales').upsert({
+            const { error } = await supabaseClient.from('sales').upsert({
                 id: s.id, date: s.date, customer_id: s.customerId,
                 product_id: s.productId, packaging_ml: s.packagingMl,
                 bibit_ml_per_bottle: s.bibitMlPerBottle, qty: s.qty,
                 unit_price: s.unitPrice, unit_cost: s.unitCost, note: s.note
             });
+            if (error) showToast(`Error simpan penjualan ke cloud: ${error.message}`);
         }
-        async function sbDeleteSale(id) { if (supabaseClient) await supabaseClient.from('sales').delete().eq('id', id); }
+        async function sbDeleteSale(id) {
+            if (!supabaseClient) return;
+            const { error } = await supabaseClient.from('sales').delete().eq('id', id);
+            if (error) showToast(`Error hapus penjualan: ${error.message}`);
+        }
         async function sbInsertPurchase(b) {
             if (!supabaseClient) return;
-            await supabaseClient.from('purchases').upsert({
+            const { error } = await supabaseClient.from('purchases').upsert({
                 id: b.id, date: b.date, supplier_id: b.supplierId, product_id: b.productId,
                 qty: b.qty, unit_cost: b.unitCost, note: b.note
             });
+            if (error) showToast(`Error simpan pembelian ke cloud: ${error.message}`);
         }
-        async function sbDeletePurchase(id) { if (supabaseClient) await supabaseClient.from('purchases').delete().eq('id', id); }
+        async function sbDeletePurchase(id) {
+            if (!supabaseClient) return;
+            const { error } = await supabaseClient.from('purchases').delete().eq('id', id);
+            if (error) showToast(`Error hapus pembelian: ${error.message}`);
+        }
 
         // =========================================================================
         // 3. HELPERS
