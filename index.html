@@ -334,7 +334,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                                 <label class="block font-semibold text-slate-700 mb-1">Tanggal Transaksi *</label>
-                                <input type="date" id="saleDate" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <input type="date" id="saleDate" required oninput="validateSaleFormState()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
                             </div>
                             <div>
                                 <div class="flex items-center justify-between mb-1">
@@ -367,27 +367,28 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                                 <label class="block font-semibold text-slate-700 mb-1">Pilihan Kemasan *</label>
-                                <select id="salePackaging" onchange="onSalePackagingChange()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-amber-50/60 font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <select id="salePackaging" required onchange="onSalePackagingChange()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-amber-50/60 font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                    <option value="">-- Pilih Kemasan --</option>
                                     <option value="5">Kemasan 5 ml (Roll-On Murni)</option>
                                     <option value="10">Kemasan 10 ml (Spray Travel)</option>
-                                    <option value="30" selected>Kemasan 30 ml (Spray Reguler)</option>
+                                    <option value="30">Kemasan 30 ml (Spray Reguler)</option>
                                     <option value="50">Kemasan 50 ml (Spray Besar)</option>
                                 </select>
                             </div>
                             <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Takaran Bibit (ml / Botol)</label>
-                                <input type="number" id="saleBibitMlPerBottle" min="0.5" step="any" value="15" oninput="updateSalePreviewTotal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold text-right focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <label class="block font-semibold text-slate-700 mb-1">Takaran Bibit (ml / Botol) *</label>
+                                <input type="number" id="saleBibitMlPerBottle" min="0.5" step="any" value="0" required oninput="updateSalePreviewTotal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold text-right focus:outline-none focus:ring-2 focus:ring-emerald-500">
                             </div>
                         </div>
 
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label class="block font-semibold text-slate-700 mb-1">Jumlah Botol (Qty) *</label>
-                                <input type="number" id="saleQty" min="1" step="1" value="1" required oninput="updateSalePreviewTotal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold text-right focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <input type="number" id="saleQty" min="1" step="1" value="0" required oninput="updateSalePreviewTotal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold text-right focus:outline-none focus:ring-2 focus:ring-emerald-500">
                             </div>
                             <div>
                                 <label class="block font-semibold text-slate-700 mb-1">Harga Jual / Botol (Rp) *</label>
-                                <input type="number" id="salePrice" min="0" step="any" required oninput="updateSalePreviewTotal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold text-right focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <input type="number" id="salePrice" min="1" step="any" value="0" required oninput="updateSalePreviewTotal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold text-right focus:outline-none focus:ring-2 focus:ring-emerald-500">
                             </div>
                         </div>
 
@@ -410,7 +411,7 @@
                             </div>
                         </div>
 
-                        <button type="submit" id="saleSubmitBtn" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+                        <button type="submit" id="saleSubmitBtn" disabled class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed disabled:shadow-none text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
                             <i class="fa-solid fa-check-circle"></i>
                             <span>Simpan Transaksi Penjualan</span>
                         </button>
@@ -1437,12 +1438,119 @@
         // =========================================================================
         // 6. PENJUALAN (RELASI PELANGGAN & BARANG)
         // =========================================================================
+        function validateSaleFormState() {
+            const dateVal = document.getElementById('saleDate')?.value || '';
+            const customerId = document.getElementById('saleCustomerSelect')?.value || '';
+            const productId = document.getElementById('saleProductSelect')?.value || '';
+            const packagingVal = document.getElementById('salePackaging')?.value || '';
+            const bibitMl = Number(document.getElementById('saleBibitMlPerBottle')?.value) || 0;
+            const qty = Number(document.getElementById('saleQty')?.value) || 0;
+            const price = Number(document.getElementById('salePrice')?.value) || 0;
+
+            const isValid = Boolean(dateVal && customerId && productId && packagingVal && bibitMl > 0 && qty > 0 && price > 0);
+            const submitBtn = document.getElementById('saleSubmitBtn');
+            if (submitBtn) submitBtn.disabled = !isValid;
+        }
+
         function populateSaleCustomerDropdown() {
             const sel = document.getElementById('saleCustomerSelect');
             const curr = sel.value;
-            sel.innerHTML = customers.map(c => `<option value="${c.id}">[${c.code}] ${c.name}</option>`).join('');
+            sel.innerHTML = `<option value="">-- Pilih Pelanggan --</option>` +
+                customers.map(c => `<option value="${c.id}">[${c.code}] ${c.name}</option>`).join('');
             if (customers.some(c => c.id === curr)) sel.value = curr;
             onSaleCustomerChange();
+        }
+
+        function onSaleCustomerChange() {
+            const c = getCustomerById(document.getElementById('saleCustomerSelect').value);
+            const box = document.getElementById('saleCustomerPhoneInfo');
+            if (c) {
+                box.innerHTML = `<span>No. Tlp: <strong class="font-mono text-slate-900">${c.phone || '-'}</strong></span><span>Alamat: <strong class="text-slate-900">${c.address || '-'}</strong></span>`;
+            } else {
+                box.innerHTML = `<span>No. Tlp: <strong class="font-mono">-</strong></span><span>Alamat: <strong>-</strong></span>`;
+            }
+            validateSaleFormState();
+        }
+
+        function populateSaleProductDropdown() {
+            const keyword = (document.getElementById('saleProductSearch')?.value || '').toLowerCase().trim();
+            const selectEl = document.getElementById('saleProductSelect');
+            const currentSelected = selectEl.value;
+            const filtered = products.filter(p => p.name.toLowerCase().includes(keyword) || p.sku.toLowerCase().includes(keyword));
+            if (filtered.length === 0) {
+                selectEl.innerHTML = `<option value="">-- Barang tidak ditemukan --</option>`;
+                onSaleProductChange(false);
+                return;
+            }
+            selectEl.innerHTML = `<option value="">-- Pilih Barang (Bibit Parfum) --</option>` +
+                filtered.map(p => `<option value="${p.id}">[${p.sku}] ${p.name} — Stok: ${p.stock} ml (${formatRp(p.costPerMl)}/ml)</option>`).join('');
+            if (filtered.some(p => p.id === currentSelected)) selectEl.value = currentSelected;
+            onSaleProductChange(false);
+        }
+
+        function filterSaleProductDropdown() {
+            populateSaleProductDropdown();
+            onSaleProductChange(false);
+        }
+
+        function onSalePackagingChange() {
+            const pkgRaw = document.getElementById('salePackaging').value;
+            if (!pkgRaw) {
+                document.getElementById('saleBibitMlPerBottle').value = 0;
+                document.getElementById('salePrice').value = 0;
+                updateSalePreviewTotal();
+                return;
+            }
+            const pkgMl = parseInt(pkgRaw, 10) || 30;
+            const cfg = packagingConfigs[pkgMl] || packagingConfigs[30];
+            document.getElementById('saleBibitMlPerBottle').value = cfg.defaultBibitMl;
+            document.getElementById('salePrice').value = cfg.defaultSellPrice;
+            updateSalePreviewTotal();
+        }
+
+        function onSaleProductChange(overrideDefaults = true) {
+            const prod = getProductById(document.getElementById('saleProductSelect').value);
+            const infoEl = document.getElementById('saleSelectedProductInfo');
+            const isEditing = document.getElementById('editSaleId').value !== '';
+            if (!prod) {
+                infoEl.innerHTML = '';
+                updateSalePreviewTotal();
+                return;
+            }
+            infoEl.innerHTML = `
+                <span>Sisa Stok: <strong class="${prod.stock <= prod.minStock ? 'text-rose-600' : 'text-emerald-700'}">${prod.stock} ml</strong></span>
+                <span>HPP Bibit: <strong class="text-slate-900">${formatRp(prod.costPerMl)} / ml</strong></span>
+            `;
+            if (overrideDefaults && !isEditing && document.getElementById('salePackaging').value) {
+                onSalePackagingChange();
+            } else {
+                updateSalePreviewTotal();
+            }
+        }
+
+        function updateSalePreviewTotal() {
+            const prod = getProductById(document.getElementById('saleProductSelect').value);
+            const pkgRaw = document.getElementById('salePackaging').value;
+            const pkgMl = parseInt(pkgRaw, 10) || 30;
+            const bibitPerBottle = Number(document.getElementById('saleBibitMlPerBottle').value) || 0;
+            const qty = Number(document.getElementById('saleQty').value) || 0;
+            const price = Number(document.getElementById('salePrice').value) || 0;
+
+            if (!prod || !pkgRaw) {
+                document.getElementById('salePreviewHppDetail').textContent = 'HPP/btl: Rp 0';
+                document.getElementById('salePreviewMlUsed').textContent = `Potong Stok: ${qty * bibitPerBottle} ml`;
+                document.getElementById('salePreviewTotal').textContent = formatRp(qty * price);
+                document.getElementById('salePreviewProfit').textContent = 'Est. Laba: Rp 0';
+                validateSaleFormState();
+                return;
+            }
+
+            const hpp = calculateBottleHpp(prod, pkgMl, bibitPerBottle);
+            document.getElementById('salePreviewHppDetail').textContent = `HPP/btl: ${formatRp(hpp.totalUnitHpp)} (Bibit ${formatRp(hpp.bibitCost)} + Botol ${formatRp(hpp.extraCost)})`;
+            document.getElementById('salePreviewMlUsed').textContent = `Potong Stok: ${qty * bibitPerBottle} ml`;
+            document.getElementById('salePreviewTotal').textContent = formatRp(qty * price);
+            document.getElementById('salePreviewProfit').textContent = `Est. Laba: ${formatRp(qty * (price - hpp.totalUnitHpp))}`;
+            validateSaleFormState();
         }
 
         function onSaleCustomerChange() {
@@ -1584,15 +1692,23 @@
 
         function resetSaleForm() {
             document.getElementById('editSaleId').value = '';
-            document.getElementById('saleDate').value = todayStr;
-            document.getElementById('salePackaging').value = '30';
-            document.getElementById('saleBibitMlPerBottle').value = 15;
-            document.getElementById('saleQty').value = 1;
+            document.getElementById('saleDate').value = '';
+            document.getElementById('saleCustomerSelect').value = '';
+            document.getElementById('saleCustomerPhoneInfo').innerHTML = `<span>No. Tlp: <strong class="font-mono">-</strong></span><span>Alamat: <strong>-</strong></span>`;
+            document.getElementById('saleProductSearch').value = '';
+            populateSaleProductDropdown();
+            document.getElementById('saleProductSelect').value = '';
+            document.getElementById('saleSelectedProductInfo').innerHTML = '';
+            document.getElementById('salePackaging').value = '';
+            document.getElementById('saleBibitMlPerBottle').value = 0;
+            document.getElementById('saleQty').value = 0;
+            document.getElementById('salePrice').value = 0;
             document.getElementById('saleNote').value = '';
             document.getElementById('saleFormTitle').textContent = 'Input Transaksi Penjualan';
             document.getElementById('saleSubmitBtn').innerHTML = '<i class="fa-solid fa-check-circle"></i><span>Simpan Transaksi Penjualan</span>';
             document.getElementById('cancelEditSaleBtn').classList.add('hidden');
-            onSaleProductChange(true);
+            updateSalePreviewTotal();
+            validateSaleFormState();
         }
 
         function deleteSale(saleId) {
@@ -2130,9 +2246,9 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            document.getElementById('saleDate').value = todayStr;
             document.getElementById('purchaseDate').value = todayStr;
             refreshAllViews();
+            resetSaleForm();
             if (DEFAULT_SUPABASE_URL && DEFAULT_SUPABASE_ANON_KEY) {
                 initSupabaseConnection(DEFAULT_SUPABASE_URL, DEFAULT_SUPABASE_ANON_KEY, true);
             }
