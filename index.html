@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fuyou The Fragrance</title>
+    <title>ScentPOS Pro — Aplikasi Penjualan, Pembelian & Stok Parfum</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Chart.js -->
@@ -45,20 +45,6 @@
             background-color: #e2e8f0;
             color: #0f172a;
         }
-        .dash-subtab-active {
-            background-color: #0f172a;
-            color: #fbbf24;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
-        }
-        .dash-subtab-inactive {
-            background-color: #f8fafc;
-            color: #475569;
-            border: 1px solid #e2e8f0;
-        }
-        .dash-subtab-inactive:hover {
-            background-color: #e2e8f0;
-            color: #0f172a;
-        }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #f1f5f9; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
@@ -78,7 +64,7 @@
                 <div>
                     <div class="flex flex-wrap items-center gap-2">
                         <h1 class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white">
-                            Fuyou <span class="text-amber-400">The Fragrance</span>
+                            ScentPOS <span class="text-amber-400">UMKM</span>
                         </h1>
                         <span id="dbStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
                             <i class="fa-solid fa-hard-drive mr-1"></i> Mode Lokal PC
@@ -151,300 +137,174 @@
     <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
 
         <!-- ===================================================================== -->
-        <!-- PAGE 1: DASHBOARD (TAB STOK & TAB PENJUALAN)                          -->
+        <!-- PAGE 1: DASHBOARD & ANALISA POTENSI PRODUK                            -->
         <!-- ===================================================================== -->
         <section id="page-dashboard" class="space-y-6">
-            <!-- Sub-tab Bar Dashboard: Dashboard Stok vs Dashboard Penjualan -->
-            <div class="bg-white rounded-2xl p-3 sm:p-4 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" onclick="switchDashboardSubTab('stok')" id="subtab-stok" class="dash-subtab-active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2">
-                        <i class="fa-solid fa-cubes"></i>
-                        <span>Dashboard Stok</span>
-                    </button>
-                    <button type="button" onclick="switchDashboardSubTab('penjualan')" id="subtab-penjualan" class="dash-subtab-inactive px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2">
-                        <i class="fa-solid fa-chart-line"></i>
-                        <span>Dashboard Penjualan</span>
-                    </button>
-                </div>
-                <div class="text-xs text-slate-500 flex items-center gap-2">
-                    <i class="fa-solid fa-circle-info text-amber-500"></i>
-                    <span id="dashboardSubTabHint">Pantauan sisa stok gudang, peringatan menipis & rekomendasi restock</span>
-                </div>
-            </div>
-
-            <!-- ----------------------------------------------------------------- -->
-            <!-- SUB-TAB A: DASHBOARD STOK                                         -->
-            <!-- ----------------------------------------------------------------- -->
-            <div id="dash-panel-stok" class="space-y-6">
-                <!-- 4 KPI Cards Stok & Ringkasan -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm border-t-4 border-t-sky-500">
-                        <div class="flex items-start justify-between">
-                            <div>
-                                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Sisa Stok Gudang</span>
-                                <div class="mt-2 text-2xl font-extrabold font-mono text-slate-900" id="kpiTotalStock">0 ml</div>
-                            </div>
-                            <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
-                                <i class="fa-solid fa-cubes text-lg"></i>
-                            </div>
-                        </div>
-                        <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
-                            <span class="text-slate-500" id="kpiProductCount">0 varian barang</span>
-                            <span class="font-semibold text-sky-700" id="kpiStockAssetValue">Aset: Rp 0</span>
-                        </div>
-                    </div>
-
-                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm border-t-4 border-t-rose-500">
-                        <div class="flex items-start justify-between">
-                            <div>
-                                <span class="text-xs font-bold uppercase tracking-wider text-rose-600">Warning Stok Menipis</span>
-                                <div class="mt-2 text-2xl font-extrabold font-mono text-rose-600" id="kpiLowStockCount">0 Varian</div>
-                            </div>
-                            <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
-                                <i class="fa-solid fa-triangle-exclamation text-lg"></i>
-                            </div>
-                        </div>
-                        <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
-                            <span class="text-slate-500">Di bawah batas minimum</span>
-                            <button onclick="switchPage('pembelian')" class="font-bold text-rose-600 hover:underline">Restock →</button>
-                        </div>
-                    </div>
-
-                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm border-t-4 border-t-emerald-500">
-                        <div class="flex items-start justify-between">
-                            <div>
-                                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Omzet Penjualan</span>
-                                <div class="mt-2 text-2xl font-extrabold font-mono text-slate-900" id="kpiTotalSales">Rp 0</div>
-                            </div>
-                            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                                <i class="fa-solid fa-sack-dollar text-lg"></i>
-                            </div>
-                        </div>
-                        <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
-                            <span class="text-slate-500" id="kpiSalesCount">0 transaksi</span>
-                            <span class="font-bold text-emerald-600" id="kpiNetProfit">Laba: Rp 0</span>
-                        </div>
-                    </div>
-
-                    <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-md border-t-4 border-t-amber-400">
-                        <div class="flex items-start justify-between">
-                            <div>
-                                <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Database Pelanggan & Supplier</span>
-                                <div class="mt-2 text-xl font-extrabold font-mono text-amber-400" id="kpiPartnerCount">0 Plg / 0 Sup</div>
-                            </div>
-                            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
-                                <i class="fa-solid fa-address-book text-lg"></i>
-                            </div>
-                        </div>
-                        <div class="mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between text-xs">
-                            <span class="text-slate-400" id="kpiTotalPurchase">Belanja: Rp 0</span>
-                            <span class="text-emerald-400 font-semibold">5 Tabel Aktif</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Warning Stok Menipis Banner -->
-                <div id="lowStockAlertSection" class="bg-rose-50 border border-rose-200 rounded-2xl p-4 sm:p-5 shadow-sm">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                        <div class="flex items-center gap-2.5">
-                            <span class="w-8 h-8 rounded-lg bg-rose-600 text-white flex items-center justify-center shrink-0 animate-pulse">
-                                <i class="fa-solid fa-bell"></i>
-                            </span>
-                            <div>
-                                <h3 class="font-display font-bold text-sm sm:text-base text-rose-950">Peringatan Stok Menipis (Segera Lakukan Pembelian Ulang)</h3>
-                                <p class="text-xs text-rose-700">Daftar varian bibit parfum yang sisa stoknya sudah menyentuh atau di bawah batas aman minimum.</p>
-                            </div>
-                        </div>
-                        <button onclick="switchPage('pembelian')" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm self-start sm:self-auto transition-all">
-                            + Buat Nota Pembelian
-                        </button>
-                    </div>
-                    <div id="lowStockListGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-                </div>
-
-                <!-- Tabel Status Sisa Stok & Analisa Potensi Produk -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col">
-                        <div class="flex items-center justify-between mb-3">
-                            <div>
-                                <h2 class="font-display font-bold text-base sm:text-lg text-slate-900">Status Sisa Stok Saat Ini</h2>
-                                <p class="text-xs text-slate-500">Ketersediaan bibit tiap varian (ml)</p>
-                            </div>
-                            <button onclick="switchPage('produk')" class="text-xs font-bold text-sky-600 hover:underline">Kelola Barang →</button>
-                        </div>
-                        <div class="overflow-y-auto max-h-80 border border-slate-200 rounded-xl">
-                            <table class="w-full text-left text-xs border-collapse">
-                                <thead class="bg-slate-900 text-slate-200 sticky top-0">
-                                    <tr>
-                                        <th class="py-2.5 px-3">Nama Barang</th>
-                                        <th class="py-2.5 px-2.5 text-right">Sisa Stok</th>
-                                        <th class="py-2.5 px-3 text-center">Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="dashboardStockTableBody" class="divide-y divide-slate-100"></tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                            <div>
-                                <h2 class="font-display font-bold text-base sm:text-lg text-slate-900">
-                                    <i class="fa-solid fa-brain text-indigo-600 mr-1.5"></i> Analisa Cerdas Potensi Barang (Rekomendasi Inventaris)
-                                </h2>
-                                <p class="text-xs text-slate-500">Evaluasi otomatis berdasarkan volume ml terjual dibanding sisa stok di gudang.</p>
-                            </div>
-                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 self-start">Auto-Analytics</span>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div class="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-3">
-                                <div class="flex items-center justify-between">
-                                    <div class="flex items-center gap-2">
-                                        <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center"><i class="fa-solid fa-arrow-trend-up"></i></span>
-                                        <div>
-                                            <h3 class="font-bold text-sm text-emerald-950">Perlu Ditingkatkan Stoknya</h3>
-                                            <p class="text-[11px] text-emerald-700">Permintaan tinggi & perputaran cepat</p>
-                                        </div>
-                                    </div>
-                                    <span id="increaseCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-200 text-emerald-900">0</span>
-                                </div>
-                                <div id="increaseStockList" class="space-y-2.5"></div>
-                            </div>
-
-                            <div class="rounded-2xl border border-amber-200 bg-amber-50/40 p-4 space-y-3">
-                                <div class="flex items-center justify-between">
-                                    <div class="flex items-center gap-2">
-                                        <span class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center"><i class="fa-solid fa-arrow-trend-down"></i></span>
-                                        <div>
-                                            <h3 class="font-bold text-sm text-amber-950">Perlu Dikurangi / Promo Bundling</h3>
-                                            <p class="text-[11px] text-amber-800">Stok menumpuk dibanding laju penjualan</p>
-                                        </div>
-                                    </div>
-                                    <span id="reduceCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-200 text-amber-900">0</span>
-                                </div>
-                                <div id="reduceStockList" class="space-y-2.5"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ----------------------------------------------------------------- -->
-            <!-- SUB-TAB B: DASHBOARD PENJUALAN (REKAP HARIAN & MINGGUAN)          -->
-            <!-- ----------------------------------------------------------------- -->
-            <div id="dash-panel-penjualan" class="hidden space-y-6">
-                <!-- Filter Kontrol Rekap Penjualan: Harian / Mingguan -->
-                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                    <div>
-                        <h2 class="font-display font-bold text-base sm:text-lg text-slate-900">
-                            <i class="fa-solid fa-calendar-days text-emerald-600 mr-1.5"></i> Rekap Penjualan Harian & Mingguan
-                        </h2>
-                        <p class="text-xs text-slate-500">Pilih mode rekap harian atau mingguan untuk memantau omzet, laba, dan pergerakan transaksi.</p>
-                    </div>
-
-                    <div class="flex flex-wrap items-center gap-2.5">
-                        <!-- Mode Selector: Harian / Mingguan -->
-                        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
-                            <button type="button" onclick="setRecapMode('daily')" id="btnRecapDaily" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-sm transition-all">
-                                <i class="fa-solid fa-sun mr-1"></i> Harian
-                            </button>
-                            <button type="button" onclick="setRecapMode('weekly')" id="btnRecapWeekly" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all">
-                                <i class="fa-solid fa-calendar-week mr-1"></i> Mingguan
-                            </button>
-                        </div>
-
-                        <!-- Pemilih Tanggal Acuan -->
-                        <div class="flex items-center gap-1.5">
-                            <label for="recapAnchorDate" class="text-xs font-semibold text-slate-600">Tanggal Acuan:</label>
-                            <input type="date" id="recapAnchorDate" onchange="renderSalesDashboard()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-mono font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 4 KPI Cards Periode Terpilih (Harian / Mingguan) -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm border-t-4 border-t-emerald-500">
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500" id="recapOmzetLabel">Omzet Hari Ini</span>
-                        <div class="mt-2 text-2xl font-extrabold font-mono text-slate-900" id="recapOmzetValue">Rp 0</div>
-                        <div class="mt-2.5 pt-2 border-t border-slate-100 text-xs text-slate-500" id="recapPeriodRangeText">Periode: -</div>
-                    </div>
-
-                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm border-t-4 border-t-amber-500">
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500" id="recapProfitLabel">Estimasi Laba</span>
-                        <div class="mt-2 text-2xl font-extrabold font-mono text-emerald-600" id="recapProfitValue">Rp 0</div>
-                        <div class="mt-2.5 pt-2 border-t border-slate-100 text-xs text-slate-500" id="recapMarginText">Margin: 0%</div>
-                    </div>
-
-                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm border-t-4 border-t-sky-500">
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Jumlah Transaksi & Botol</span>
-                        <div class="mt-2 text-2xl font-extrabold font-mono text-slate-900" id="recapTrxValue">0 Trx</div>
-                        <div class="mt-2.5 pt-2 border-t border-slate-100 text-xs text-slate-500" id="recapBottlesText">0 botol terjual</div>
-                    </div>
-
-                    <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-md border-t-4 border-t-amber-400">
-                        <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Volume Bibit Terpakai</span>
-                        <div class="mt-2 text-2xl font-extrabold font-mono text-amber-400" id="recapBibitMlValue">0 ml</div>
-                        <div class="mt-2.5 pt-2 border-t border-slate-800 text-xs text-slate-300" id="recapTopItemText">Terlaris: -</div>
-                    </div>
-                </div>
-
-                <!-- Grafik Tren Rekap Penjualan + Top 10 Terlaris -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
-                        <div class="flex items-center justify-between mb-4">
-                            <div>
-                                <h3 class="font-display font-bold text-base sm:text-lg text-slate-900" id="recapTrendChartTitle">Grafik Rekap Penjualan Harian (7 Hari Terakhir)</h3>
-                                <p class="text-xs text-slate-500">Perbandingan omzet penjualan per periode</p>
-                            </div>
-                            <span id="recapModeBadge" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">Harian</span>
-                        </div>
-                        <div class="relative h-72 w-full">
-                            <canvas id="salesRecapChart"></canvas>
-                        </div>
-                    </div>
-
-                    <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
-                        <div class="flex items-center justify-between mb-4">
-                            <div>
-                                <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">
-                                    <i class="fa-solid fa-trophy text-amber-500 mr-1.5"></i> Top 10 Barang Parfum Terlaris
-                                </h3>
-                                <p class="text-xs text-slate-500">Peringkat berdasarkan total botol terjual</p>
-                            </div>
-                            <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">Top 10</span>
-                        </div>
-                        <div class="relative h-72 w-full">
-                            <canvas id="top10Chart"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Tabel Rekap Rincian Harian / Mingguan -->
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                    <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <!-- 4 KPI Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm border-t-4 border-t-emerald-500">
+                    <div class="flex items-start justify-between">
                         <div>
-                            <h3 class="font-display font-bold text-base sm:text-lg text-slate-900" id="recapTableTitle">Tabel Rekap Penjualan Harian</h3>
-                            <p class="text-xs text-slate-500">Ringkasan performa penjualan per hari atau per minggu</p>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Omzet Penjualan</span>
+                            <div class="mt-2 text-2xl font-extrabold font-mono text-slate-900" id="kpiTotalSales">Rp 0</div>
                         </div>
-                        <button onclick="switchPage('penjualan')" class="text-xs font-bold text-emerald-700 hover:underline self-start sm:self-auto">
-                            Lihat Detail Transaksi →
-                        </button>
+                        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                            <i class="fa-solid fa-sack-dollar text-lg"></i>
+                        </div>
                     </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                            <thead>
-                                <tr class="bg-slate-900 text-slate-200 text-xs uppercase tracking-wider">
-                                    <th class="py-3 px-4" id="recapColPeriod">Tanggal / Hari</th>
-                                    <th class="py-3 px-3 text-center">Transaksi</th>
-                                    <th class="py-3 px-3 text-center">Botol Terjual</th>
-                                    <th class="py-3 px-3 text-center">Bibit (ml)</th>
-                                    <th class="py-3 px-4 text-right">Omzet</th>
-                                    <th class="py-3 px-4 text-right">Est. Laba</th>
+                    <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="text-slate-500" id="kpiSalesCount">0 transaksi</span>
+                        <span class="font-bold text-emerald-600" id="kpiNetProfit">Laba: Rp 0</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm border-t-4 border-t-sky-500">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Sisa Stok Gudang</span>
+                            <div class="mt-2 text-2xl font-extrabold font-mono text-slate-900" id="kpiTotalStock">0 ml</div>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
+                            <i class="fa-solid fa-cubes text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="text-slate-500" id="kpiProductCount">0 varian barang</span>
+                        <span class="font-semibold text-sky-700" id="kpiStockAssetValue">Aset: Rp 0</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm border-t-4 border-t-rose-500">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-rose-600">Warning Stok Menipis</span>
+                            <div class="mt-2 text-2xl font-extrabold font-mono text-rose-600" id="kpiLowStockCount">0 Varian</div>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+                            <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="text-slate-500">Di bawah batas minimum</span>
+                        <button onclick="switchPage('pembelian')" class="font-bold text-rose-600 hover:underline">Restock →</button>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-md border-t-4 border-t-amber-400">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Database Pelanggan & Supplier</span>
+                            <div class="mt-2 text-xl font-extrabold font-mono text-amber-400" id="kpiPartnerCount">0 Plg / 0 Sup</div>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
+                            <i class="fa-solid fa-address-book text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between text-xs">
+                        <span class="text-slate-400" id="kpiTotalPurchase">Belanja: Rp 0</span>
+                        <span class="text-emerald-400 font-semibold">5 Tabel Aktif</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Warning Stok Menipis Banner -->
+            <div id="lowStockAlertSection" class="bg-rose-50 border border-rose-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-lg bg-rose-600 text-white flex items-center justify-center shrink-0 animate-pulse">
+                            <i class="fa-solid fa-bell"></i>
+                        </span>
+                        <div>
+                            <h3 class="font-display font-bold text-sm sm:text-base text-rose-950">Peringatan Stok Menipis (Segera Lakukan Pembelian Ulang)</h3>
+                            <p class="text-xs text-rose-700">Daftar varian bibit parfum yang sisa stoknya sudah menyentuh atau di bawah batas aman minimum.</p>
+                        </div>
+                    </div>
+                    <button onclick="switchPage('pembelian')" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm self-start sm:self-auto transition-all">
+                        + Buat Nota Pembelian
+                    </button>
+                </div>
+                <div id="lowStockListGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+            </div>
+
+            <!-- Charts & Stock Status -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h2 class="font-display font-bold text-base sm:text-lg text-slate-900">
+                                <i class="fa-solid fa-trophy text-amber-500 mr-1.5"></i> Top 10 Barang Parfum Terlaris
+                            </h2>
+                            <p class="text-xs text-slate-500">Peringkat berdasarkan total botol terjual</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">Top 10</span>
+                    </div>
+                    <div class="relative h-72 w-full">
+                        <canvas id="top10Chart"></canvas>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <h2 class="font-display font-bold text-base sm:text-lg text-slate-900">Status Sisa Stok Saat Ini</h2>
+                            <p class="text-xs text-slate-500">Ketersediaan bibit tiap varian (ml)</p>
+                        </div>
+                        <button onclick="switchPage('produk')" class="text-xs font-bold text-sky-600 hover:underline">Kelola Barang →</button>
+                    </div>
+                    <div class="overflow-y-auto max-h-72 border border-slate-200 rounded-xl">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead class="bg-slate-900 text-slate-200 sticky top-0">
+                                <tr>
+                                    <th class="py-2.5 px-3">Nama Barang</th>
+                                    <th class="py-2.5 px-2.5 text-right">Sisa Stok</th>
+                                    <th class="py-2.5 px-3 text-center">Status</th>
                                 </tr>
                             </thead>
-                            <tbody id="salesRecapTableBody" class="divide-y divide-slate-200/80"></tbody>
+                            <tbody id="dashboardStockTableBody" class="divide-y divide-slate-100"></tbody>
                         </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analisa Potensi Produk -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+                    <div>
+                        <h2 class="font-display font-bold text-base sm:text-lg text-slate-900">
+                            <i class="fa-solid fa-brain text-indigo-600 mr-1.5"></i> Analisa Cerdas Potensi Barang (Rekomendasi Inventaris)
+                        </h2>
+                        <p class="text-xs text-slate-500">Evaluasi otomatis berdasarkan volume ml terjual dibanding sisa stok di gudang.</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 self-start">Auto-Analytics</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center"><i class="fa-solid fa-arrow-trend-up"></i></span>
+                                <div>
+                                    <h3 class="font-bold text-sm text-emerald-950">Perlu Ditingkatkan Stoknya</h3>
+                                    <p class="text-[11px] text-emerald-700">Permintaan tinggi & perputaran cepat</p>
+                                </div>
+                            </div>
+                            <span id="increaseCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-200 text-emerald-900">0</span>
+                        </div>
+                        <div id="increaseStockList" class="space-y-2.5"></div>
+                    </div>
+
+                    <div class="rounded-2xl border border-amber-200 bg-amber-50/40 p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center"><i class="fa-solid fa-arrow-trend-down"></i></span>
+                                <div>
+                                    <h3 class="font-bold text-sm text-amber-950">Perlu Dikurangi / Promo Bundling</h3>
+                                    <p class="text-[11px] text-amber-800">Stok menumpuk dibanding laju penjualan</p>
+                                </div>
+                            </div>
+                            <span id="reduceCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-200 text-amber-900">0</span>
+                        </div>
+                        <div id="reduceStockList" class="space-y-2.5"></div>
                     </div>
                 </div>
             </div>
@@ -699,12 +559,12 @@
                 <div class="p-5 sm:p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
                         <h2 class="font-display font-bold text-base sm:text-lg text-slate-900">Tabel Master Barang (Bibit Parfum)</h2>
-                        <p class="text-xs text-slate-500">Kelola kode barang, kategori aroma, harga modal per ml, dan stok minimum.</p>
+                        <p class="text-xs text-slate-500">Kelola kode barang, brand bibit, harga modal per ml, dan stok minimum.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2.5">
                         <div class="relative">
                             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                            <input type="text" id="productCatalogSearch" oninput="renderProductsTable()" placeholder="Cari barang..." class="pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            <input type="text" id="productCatalogSearch" oninput="renderProductsTable()" placeholder="Cari barang / brand..." class="pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
                         </div>
                         <button onclick="openNewProductModal()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-xs sm:text-sm shadow-sm flex items-center gap-1.5">
                             <i class="fa-solid fa-plus"></i> Tambah Barang
@@ -718,7 +578,7 @@
                             <tr class="bg-slate-900 text-slate-200 text-xs uppercase tracking-wider">
                                 <th class="py-3 px-4">Kode</th>
                                 <th class="py-3 px-4">Nama Barang</th>
-                                <th class="py-3 px-3">Kategori</th>
+                                <th class="py-3 px-3">Brand</th>
                                 <th class="py-3 px-3 text-right">HPP / ml</th>
                                 <th class="py-3 px-3 text-right">HPP / 100ml</th>
                                 <th class="py-3 px-3 text-center">Sisa Stok</th>
@@ -880,14 +740,8 @@
                     </div>
                 </div>
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Kategori Aroma</label>
-                    <select id="prodCategory" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
-                        <option value="Sweet Vanilla & Gourmand">Sweet Vanilla & Gourmand</option>
-                        <option value="Fruity & Floral">Fruity & Floral</option>
-                        <option value="Fresh Citrus & Woody">Fresh Citrus & Woody</option>
-                        <option value="Soft Musk & Powdery">Soft Musk & Powdery</option>
-                        <option value="Arabian & Oud">Arabian & Oud</option>
-                    </select>
+                    <label class="block font-semibold text-slate-700 mb-1">Brand</label>
+                    <input type="text" id="prodCategory" placeholder="Misal: Luzi, Parfex, Mane, Iberchem, Givaudan" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
@@ -1018,25 +872,14 @@
         // =========================================================================
         // 1. STATE 5 TABEL RELASIONAL: PELANGGAN, SUPPLIER, BARANG, PENJUALAN, PEMBELIAN
         // =========================================================================
-        function getLocalDateStr(offsetDays = 0) {
-            const d = new Date();
-            d.setDate(d.getDate() + offsetDays);
-            const year = d.getFullYear();
-            const month = String(d.getMonth() + 1).padStart(2, '0');
-            const day = String(d.getDate()).padStart(2, '0');
-            return `${year}-${month}-${day}`;
-        }
+        const todayStr = new Date().toISOString().split('T')[0];
 
-        const todayStr = getLocalDateStr(0);
-
+        // Kredensial bawaan agar akses dari komputer / perangkat mana pun langsung terhubung otomatis
         const DEFAULT_SUPABASE_URL = 'https://ayopoeomdqtnkumwbgrg.supabase.co';
         const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_h7lysHWC-tyVNxkeqBQq1A_cSuKruzZ';
 
         let supabaseClient = null;
         let sbConfig = { url: DEFAULT_SUPABASE_URL, key: DEFAULT_SUPABASE_ANON_KEY };
-
-        let activeDashboardSubTab = 'stok'; // 'stok' | 'penjualan'
-        let salesRecapMode = 'daily';       // 'daily' | 'weekly'
 
         const packagingConfigs = {
             5:  { label: '5 ml',  defaultBibitMl: 5,  extraCost: 2000, defaultSellPrice: 12000 },
@@ -1063,38 +906,37 @@
 
         // 3. Tabel Barang
         let products = [
-            { id: 'p1', sku: 'PRF-001', name: 'Baccarat Rouge 540 (Inspired)', category: 'Fruity & Floral', costPerMl: 550, stock: 75, minStock: 100 },
-            { id: 'p2', sku: 'PRF-002', name: 'Vanilla Susu / Lace', category: 'Sweet Vanilla & Gourmand', costPerMl: 420, stock: 60, minStock: 100 },
-            { id: 'p3', sku: 'PRF-003', name: 'Scandalous Secret', category: 'Sweet Vanilla & Gourmand', costPerMl: 480, stock: 220, minStock: 90 },
-            { id: 'p4', sku: 'PRF-004', name: 'YSL Black Opium (Inspired)', category: 'Sweet Vanilla & Gourmand', costPerMl: 500, stock: 185, minStock: 90 },
-            { id: 'p5', sku: 'PRF-005', name: 'Dior Sauvage (Inspired)', category: 'Fresh Citrus & Woody', costPerMl: 520, stock: 55, minStock: 90 },
-            { id: 'p6', sku: 'PRF-006', name: 'Nagita Slavina Inspired', category: 'Sweet Vanilla & Gourmand', costPerMl: 500, stock: 210, minStock: 80 },
-            { id: 'p7', sku: 'PRF-007', name: 'Mykonos Enchanted', category: 'Fruity & Floral', costPerMl: 550, stock: 170, minStock: 80 },
-            { id: 'p8', sku: 'PRF-008', name: 'LV Imagination (Inspired)', category: 'Fresh Citrus & Woody', costPerMl: 650, stock: 140, minStock: 75 },
-            { id: 'p9', sku: 'PRF-009', name: 'Afnan 9PM / Rebel', category: 'Arabian & Oud', costPerMl: 520, stock: 130, minStock: 75 },
-            { id: 'p10', sku: 'PRF-010', name: 'White Musk Clean', category: 'Soft Musk & Powdery', costPerMl: 400, stock: 290, minStock: 80 },
-            { id: 'p11', sku: 'PRF-011', name: 'Kasturi Kijang Murni', category: 'Arabian & Oud', costPerMl: 550, stock: 340, minStock: 80 },
-            { id: 'p12', sku: 'PRF-012', name: 'Dunhill Blue Classic', category: 'Fresh Citrus & Woody', costPerMl: 420, stock: 380, minStock: 80 }
+            { id: 'p1', sku: 'PRF-001', name: 'Baccarat Rouge 540 (Inspired)', category: 'Luzi', costPerMl: 550, stock: 75, minStock: 100 },
+            { id: 'p2', sku: 'PRF-002', name: 'Vanilla Susu / Lace', category: 'Parfex', costPerMl: 420, stock: 60, minStock: 100 },
+            { id: 'p3', sku: 'PRF-003', name: 'Scandalous Secret', category: 'Mane', costPerMl: 480, stock: 220, minStock: 90 },
+            { id: 'p4', sku: 'PRF-004', name: 'YSL Black Opium (Inspired)', category: 'Luzi', costPerMl: 500, stock: 185, minStock: 90 },
+            { id: 'p5', sku: 'PRF-005', name: 'Dior Sauvage (Inspired)', category: 'Iberchem', costPerMl: 520, stock: 55, minStock: 90 },
+            { id: 'p6', sku: 'PRF-006', name: 'Nagita Slavina Inspired', category: 'Parfex', costPerMl: 500, stock: 210, minStock: 80 },
+            { id: 'p7', sku: 'PRF-007', name: 'Mykonos Enchanted', category: 'Givaudan', costPerMl: 550, stock: 170, minStock: 80 },
+            { id: 'p8', sku: 'PRF-008', name: 'LV Imagination (Inspired)', category: 'Luzi', costPerMl: 650, stock: 140, minStock: 75 },
+            { id: 'p9', sku: 'PRF-009', name: 'Afnan 9PM / Rebel', category: 'Surrati', costPerMl: 520, stock: 130, minStock: 75 },
+            { id: 'p10', sku: 'PRF-010', name: 'White Musk Clean', category: 'Charabot', costPerMl: 400, stock: 290, minStock: 80 },
+            { id: 'p11', sku: 'PRF-011', name: 'Kasturi Kijang Murni', category: 'Al-Rehab', costPerMl: 550, stock: 340, minStock: 80 },
+            { id: 'p12', sku: 'PRF-012', name: 'Dunhill Blue Classic', category: 'Mane', costPerMl: 420, stock: 380, minStock: 80 }
         ];
 
-        // 4. Tabel Penjualan (disebar di beberapa hari agar rekap harian & mingguan informatif)
+        // 4. Tabel Penjualan
         let sales = [
-            { id: 's1', date: getLocalDateStr(0),  customerId: 'c2', productId: 'p1', packagingMl: 30, bibitMlPerBottle: 15, qty: 14, unitPrice: 28000, unitCost: (15 * 550) + 4500, note: 'Order bundling 30ml' },
-            { id: 's2', date: getLocalDateStr(0),  customerId: 'c3', productId: 'p2', packagingMl: 30, bibitMlPerBottle: 15, qty: 12, unitPrice: 25000, unitCost: (15 * 420) + 4500, note: 'Varian terlaris' },
-            { id: 's3', date: getLocalDateStr(-1), customerId: 'c4', productId: 'p5', packagingMl: 50, bibitMlPerBottle: 25, qty: 8,  unitPrice: 42000, unitCost: (25 * 520) + 6200, note: 'Botol 50ml pria' },
-            { id: 's4', date: getLocalDateStr(-2), customerId: 'c5', productId: 'p3', packagingMl: 30, bibitMlPerBottle: 15, qty: 10, unitPrice: 28000, unitCost: (15 * 480) + 4500, note: 'Repeat order reseller' },
-            { id: 's5', date: getLocalDateStr(-4), customerId: 'c1', productId: 'p4', packagingMl: 10, bibitMlPerBottle: 5,  qty: 15, unitPrice: 16000, unitCost: (5 * 500) + 2600,  note: 'Paket tester 10ml' }
+            { id: 's1', date: todayStr, customerId: 'c2', productId: 'p1', packagingMl: 30, bibitMlPerBottle: 15, qty: 14, unitPrice: 28000, unitCost: (15 * 550) + 4500, note: 'Order bundling 30ml' },
+            { id: 's2', date: todayStr, customerId: 'c3', productId: 'p2', packagingMl: 30, bibitMlPerBottle: 15, qty: 12, unitPrice: 25000, unitCost: (15 * 420) + 4500, note: 'Varian terlaris' },
+            { id: 's3', date: todayStr, customerId: 'c4', productId: 'p5', packagingMl: 50, bibitMlPerBottle: 25, qty: 8, unitPrice: 42000, unitCost: (25 * 520) + 6200, note: 'Botol 50ml pria' },
+            { id: 's4', date: todayStr, customerId: 'c5', productId: 'p3', packagingMl: 30, bibitMlPerBottle: 15, qty: 10, unitPrice: 28000, unitCost: (15 * 480) + 4500, note: 'Repeat order reseller' },
+            { id: 's5', date: todayStr, customerId: 'c1', productId: 'p4', packagingMl: 10, bibitMlPerBottle: 5, qty: 15, unitPrice: 16000, unitCost: (5 * 500) + 2600, note: 'Paket tester 10ml' }
         ];
 
         // 5. Tabel Pembelian
         let purchases = [
-            { id: 'b1', date: getLocalDateStr(-2), supplierId: 'sup1', productId: 'p1',  qty: 285, unitCost: 550, note: 'Stok awal kaleng segel' },
-            { id: 'b2', date: getLocalDateStr(-2), supplierId: 'sup1', productId: 'p2',  qty: 240, unitCost: 420, note: 'Stok awal kaleng segel' },
-            { id: 'b3', date: getLocalDateStr(-5), supplierId: 'sup2', productId: 'p11', qty: 360, unitCost: 550, note: 'Bibit murni ibadah' }
+            { id: 'b1', date: todayStr, supplierId: 'sup1', productId: 'p1', qty: 285, unitCost: 550, note: 'Stok awal kaleng segel' },
+            { id: 'b2', date: todayStr, supplierId: 'sup1', productId: 'p2', qty: 240, unitCost: 420, note: 'Stok awal kaleng segel' },
+            { id: 'b3', date: todayStr, supplierId: 'sup2', productId: 'p11', qty: 360, unitCost: 550, note: 'Bibit murni ibadah' }
         ];
 
         let top10ChartInstance = null;
-        let salesRecapChartInstance = null;
 
         // =========================================================================
         // 2. SUPABASE CLOUD SYNC (5 TABEL RELASIONAL)
@@ -1294,6 +1136,7 @@
             showToast('Koneksi cloud diputus.');
         }
 
+        // Cloud CRUD Helpers dengan pelacakan error detail
         async function sbUpsertCustomer(c) {
             if (!supabaseClient) return true;
             const { error } = await supabaseClient.from('customers').upsert(c);
@@ -1352,9 +1195,14 @@
             if (!supabaseClient) return false;
             const sup = getSupplierById(b.supplierId);
             const payload = {
-                id: b.id, date: b.date, supplier_id: b.supplierId,
+                id: b.id,
+                date: b.date,
+                supplier_id: b.supplierId,
                 supplier: sup ? sup.name : 'Supplier',
-                product_id: b.productId, qty: b.qty, unit_cost: b.unitCost, note: b.note
+                product_id: b.productId,
+                qty: b.qty,
+                unit_cost: b.unitCost,
+                note: b.note
             };
             const { error } = await supabaseClient.from('purchases').upsert(payload);
             if (error) {
@@ -1376,30 +1224,6 @@
         function getProductById(id) { return products.find(p => p.id === id); }
         function getCustomerById(id) { return customers.find(c => c.id === id); }
         function getSupplierById(id) { return suppliers.find(s => s.id === id); }
-
-        function parseLocalDate(dateStr) {
-            const parts = (dateStr || todayStr).split('-').map(Number);
-            return new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
-        }
-
-        function toDateKey(dateObj) {
-            const y = dateObj.getFullYear();
-            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-            const d = String(dateObj.getDate()).padStart(2, '0');
-            return `${y}-${m}-${d}`;
-        }
-
-        function getMondayOfWeek(dateObj) {
-            const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
-            const day = d.getDay(); // 0 = Minggu, 1 = Senin ... 6 = Sabtu
-            const diff = day === 0 ? -6 : 1 - day;
-            d.setDate(d.getDate() + diff);
-            return d;
-        }
-
-        function formatShortIdDate(dateObj) {
-            return dateObj.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' });
-        }
 
         function getProductSoldStats(productId) {
             return sales.filter(s => s.productId === productId).reduce((acc, s) => {
@@ -1447,7 +1271,7 @@
         });
 
         // =========================================================================
-        // 4. NAVIGATION & DASHBOARD SUB-TABS
+        // 4. NAVIGATION & REFRESH
         // =========================================================================
         function switchPage(pageId) {
             ['dashboard', 'penjualan', 'pembelian', 'produk', 'pelanggan', 'supplier'].forEach(id => {
@@ -1462,46 +1286,6 @@
                 }
             });
             refreshAllViews();
-        }
-
-        function switchDashboardSubTab(subTab) {
-            activeDashboardSubTab = subTab;
-            const stokPanel = document.getElementById('dash-panel-stok');
-            const salesPanel = document.getElementById('dash-panel-penjualan');
-            const btnStok = document.getElementById('subtab-stok');
-            const btnSales = document.getElementById('subtab-penjualan');
-            const hint = document.getElementById('dashboardSubTabHint');
-
-            if (subTab === 'stok') {
-                stokPanel.classList.remove('hidden');
-                salesPanel.classList.add('hidden');
-                btnStok.className = 'dash-subtab-active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2';
-                btnSales.className = 'dash-subtab-inactive px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2';
-                hint.textContent = 'Pantauan sisa stok gudang, peringatan menipis & rekomendasi restock';
-            } else {
-                stokPanel.classList.add('hidden');
-                salesPanel.classList.remove('hidden');
-                btnSales.className = 'dash-subtab-active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2';
-                btnStok.className = 'dash-subtab-inactive px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2';
-                hint.textContent = 'Rekap penjualan harian & mingguan, laba bersih, serta produk terlaris';
-            }
-
-            renderDashboard();
-        }
-
-        function setRecapMode(mode) {
-            salesRecapMode = mode;
-            const btnDaily = document.getElementById('btnRecapDaily');
-            const btnWeekly = document.getElementById('btnRecapWeekly');
-
-            if (mode === 'daily') {
-                btnDaily.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-sm transition-all';
-                btnWeekly.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all';
-            } else {
-                btnWeekly.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-sm transition-all';
-                btnDaily.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all';
-            }
-            renderSalesDashboard();
         }
 
         function refreshAllViews() {
@@ -1519,16 +1303,9 @@
         }
 
         // =========================================================================
-        // 5. DASHBOARD STOK & DASHBOARD PENJUALAN (REKAP HARIAN & MINGGUAN)
+        // 5. DASHBOARD
         // =========================================================================
         function renderDashboard() {
-            renderStockDashboard();
-            if (activeDashboardSubTab === 'penjualan') {
-                renderSalesDashboard();
-            }
-        }
-
-        function renderStockDashboard() {
             let totalOmzet = 0, totalProfit = 0;
             sales.forEach(s => {
                 const rev = s.qty * s.unitPrice;
@@ -1598,6 +1375,29 @@
                 return { ...p, soldBottles: stats.bottles, soldMl: stats.ml };
             }).sort((a, b) => b.soldBottles - a.soldBottles);
 
+            const top10 = rankedProducts.slice(0, 10);
+            const ctx = document.getElementById('top10Chart').getContext('2d');
+            if (top10ChartInstance) top10ChartInstance.destroy();
+            top10ChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: top10.map(p => p.name.length > 24 ? p.name.substring(0, 24) + '...' : p.name),
+                    datasets: [{
+                        label: 'Terjual (Botol)',
+                        data: top10.map(p => p.soldBottles),
+                        backgroundColor: top10.map((_, idx) => idx < 3 ? '#f59e0b' : '#0f172a'),
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { x: { beginAtZero: true }, y: { ticks: { font: { size: 11, weight: '600' } } } }
+                }
+            });
+
             const avgSoldMl = products.length > 0 ? (rankedProducts.reduce((s, p) => s + p.soldMl, 0) / products.length) : 0;
             const toIncrease = rankedProducts.filter(p => p.soldMl >= Math.max(15, avgSoldMl) || (p.soldMl > 0 && p.stock <= p.soldMl));
             const toReduce = rankedProducts.filter(p => p.soldMl < Math.max(15, avgSoldMl * 0.4) && p.stock >= p.minStock * 2.5);
@@ -1628,200 +1428,6 @@
                         <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold text-[11px] shrink-0">Tahan Beli</span>
                     </div>
                 `).join('');
-        }
-
-        function summarizeSalesList(list) {
-            let omzet = 0, profit = 0, bottles = 0, ml = 0;
-            const itemCounts = {};
-
-            list.forEach(s => {
-                const qty = Number(s.qty) || 0;
-                const price = Number(s.unitPrice) || 0;
-                const cost = Number(s.unitCost) || 0;
-                const bibit = Number(s.bibitMlPerBottle) || 0;
-
-                omzet += qty * price;
-                profit += qty * (price - cost);
-                bottles += qty;
-                ml += qty * bibit;
-
-                const prod = getProductById(s.productId);
-                const label = prod ? prod.name : 'Barang';
-                itemCounts[label] = (itemCounts[label] || 0) + qty;
-            });
-
-            let topItem = '-';
-            let maxQty = 0;
-            Object.entries(itemCounts).forEach(([name, count]) => {
-                if (count > maxQty) {
-                    maxQty = count;
-                    topItem = `${name} (${count} btl)`;
-                }
-            });
-
-            return {
-                trxCount: list.length,
-                omzet,
-                profit,
-                bottles,
-                ml,
-                topItem
-            };
-        }
-
-        function renderSalesDashboard() {
-            const anchorInput = document.getElementById('recapAnchorDate');
-            if (!anchorInput.value) anchorInput.value = todayStr;
-            const anchorDate = parseLocalDate(anchorInput.value);
-            const anchorKey = toDateKey(anchorDate);
-
-            let activeSales = [];
-            let seriesRows = [];
-
-            if (salesRecapMode === 'daily') {
-                // Rekap Harian pada tanggal acuan + grafik 7 hari terakhir s.d. tanggal acuan
-                activeSales = sales.filter(s => s.date === anchorKey);
-                const summary = summarizeSalesList(activeSales);
-                const marginPct = summary.omzet > 0 ? ((summary.profit / summary.omzet) * 100).toFixed(1) : '0.0';
-
-                document.getElementById('recapOmzetLabel').textContent = 'Omzet Harian';
-                document.getElementById('recapProfitLabel').textContent = 'Estimasi Laba Harian';
-                document.getElementById('recapOmzetValue').textContent = formatRp(summary.omzet);
-                document.getElementById('recapPeriodRangeText').textContent = `Tanggal: ${anchorKey}`;
-                document.getElementById('recapProfitValue').textContent = formatRp(summary.profit);
-                document.getElementById('recapMarginText').textContent = `Margin: ${marginPct}%`;
-                document.getElementById('recapTrxValue').textContent = `${summary.trxCount} Trx`;
-                document.getElementById('recapBottlesText').textContent = `${summary.bottles} botol terjual`;
-                document.getElementById('recapBibitMlValue').textContent = `${summary.ml.toLocaleString('id-ID')} ml`;
-                document.getElementById('recapTopItemText').textContent = `Terlaris: ${summary.topItem}`;
-
-                document.getElementById('recapTrendChartTitle').textContent = 'Grafik Rekap Penjualan Harian (7 Hari)';
-                document.getElementById('recapModeBadge').textContent = 'Harian';
-                document.getElementById('recapTableTitle').textContent = 'Tabel Rekap Penjualan Harian (7 Hari Terakhir)';
-                document.getElementById('recapColPeriod').textContent = 'Tanggal';
-
-                for (let offset = -6; offset <= 0; offset++) {
-                    const d = new Date(anchorDate.getFullYear(), anchorDate.getMonth(), anchorDate.getDate() + offset);
-                    const key = toDateKey(d);
-                    const daySales = sales.filter(s => s.date === key);
-                    const st = summarizeSalesList(daySales);
-                    seriesRows.push({
-                        chartLabel: formatShortIdDate(d),
-                        tableLabel: `${key} (${d.toLocaleDateString('id-ID', { weekday: 'short' })})`,
-                        ...st
-                    });
-                }
-            } else {
-                // Rekap Mingguan (Senin - Minggu dari pekan tanggal acuan) + 4 pekan terakhir
-                const weekStart = getMondayOfWeek(anchorDate);
-                const weekEnd = new Date(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate() + 6);
-                const startKey = toDateKey(weekStart);
-                const endKey = toDateKey(weekEnd);
-
-                activeSales = sales.filter(s => s.date >= startKey && s.date <= endKey);
-                const summary = summarizeSalesList(activeSales);
-                const marginPct = summary.omzet > 0 ? ((summary.profit / summary.omzet) * 100).toFixed(1) : '0.0';
-
-                document.getElementById('recapOmzetLabel').textContent = 'Omzet Mingguan';
-                document.getElementById('recapProfitLabel').textContent = 'Estimasi Laba Mingguan';
-                document.getElementById('recapOmzetValue').textContent = formatRp(summary.omzet);
-                document.getElementById('recapPeriodRangeText').textContent = `Pekan: ${startKey} s/d ${endKey}`;
-                document.getElementById('recapProfitValue').textContent = formatRp(summary.profit);
-                document.getElementById('recapMarginText').textContent = `Margin: ${marginPct}%`;
-                document.getElementById('recapTrxValue').textContent = `${summary.trxCount} Trx`;
-                document.getElementById('recapBottlesText').textContent = `${summary.bottles} botol terjual`;
-                document.getElementById('recapBibitMlValue').textContent = `${summary.ml.toLocaleString('id-ID')} ml`;
-                document.getElementById('recapTopItemText').textContent = `Terlaris: ${summary.topItem}`;
-
-                document.getElementById('recapTrendChartTitle').textContent = 'Grafik Rekap Penjualan Mingguan (4 Pekan)';
-                document.getElementById('recapModeBadge').textContent = 'Mingguan';
-                document.getElementById('recapTableTitle').textContent = 'Tabel Rekap Penjualan Mingguan (4 Pekan Terakhir)';
-                document.getElementById('recapColPeriod').textContent = 'Periode Pekan (Sen–Min)';
-
-                for (let w = -3; w <= 0; w++) {
-                    const sStart = new Date(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate() + (w * 7));
-                    const sEnd = new Date(sStart.getFullYear(), sStart.getMonth(), sStart.getDate() + 6);
-                    const kStart = toDateKey(sStart);
-                    const kEnd = toDateKey(sEnd);
-                    const wkSales = sales.filter(s => s.date >= kStart && s.date <= kEnd);
-                    const st = summarizeSalesList(wkSales);
-                    seriesRows.push({
-                        chartLabel: `${formatShortIdDate(sStart)}–${formatShortIdDate(sEnd)}`,
-                        tableLabel: `${kStart} s/d ${kEnd}`,
-                        ...st
-                    });
-                }
-            }
-
-            // Render Chart Tren Rekap Penjualan
-            if (typeof Chart !== 'undefined') {
-                const recapCtx = document.getElementById('salesRecapChart').getContext('2d');
-                if (salesRecapChartInstance) salesRecapChartInstance.destroy();
-                salesRecapChartInstance = new Chart(recapCtx, {
-                    type: 'bar',
-                    data: {
-                        labels: seriesRows.map(r => r.chartLabel),
-                        datasets: [{
-                            label: 'Omzet (Rp)',
-                            data: seriesRows.map(r => r.omzet),
-                            backgroundColor: '#10b981',
-                            borderRadius: 8
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { display: false } },
-                        scales: {
-                            y: { beginAtZero: true },
-                            x: { ticks: { font: { size: 11, weight: '600' } } }
-                        }
-                    }
-                });
-
-                // Render Top 10 Barang Terlaris
-                const rankedProducts = products.map(p => {
-                    const stats = getProductSoldStats(p.id);
-                    return { ...p, soldBottles: stats.bottles };
-                }).sort((a, b) => b.soldBottles - a.soldBottles);
-                const top10 = rankedProducts.slice(0, 10);
-
-                const topCtx = document.getElementById('top10Chart').getContext('2d');
-                if (top10ChartInstance) top10ChartInstance.destroy();
-                top10ChartInstance = new Chart(topCtx, {
-                    type: 'bar',
-                    data: {
-                        labels: top10.map(p => p.name.length > 22 ? p.name.substring(0, 22) + '...' : p.name),
-                        datasets: [{
-                            label: 'Terjual (Botol)',
-                            data: top10.map(p => p.soldBottles),
-                            backgroundColor: top10.map((_, idx) => idx < 3 ? '#f59e0b' : '#0f172a'),
-                            borderRadius: 6
-                        }]
-                    },
-                    options: {
-                        indexAxis: 'y',
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { display: false } },
-                        scales: { x: { beginAtZero: true }, y: { ticks: { font: { size: 11, weight: '600' } } } }
-                    }
-                });
-            }
-
-            // Render Tabel Rekap Harian / Mingguan (urutan terbaru di atas)
-            const recapTbody = document.getElementById('salesRecapTableBody');
-            const orderedRows = [...seriesRows].reverse();
-            recapTbody.innerHTML = orderedRows.map(r => `
-                <tr class="hover:bg-slate-50">
-                    <td class="py-3 px-4 font-mono text-xs font-bold text-slate-800 whitespace-nowrap">${r.tableLabel}</td>
-                    <td class="py-3 px-3 text-center font-mono text-slate-700">${r.trxCount}</td>
-                    <td class="py-3 px-3 text-center font-mono font-bold text-slate-900">${r.bottles} btl</td>
-                    <td class="py-3 px-3 text-center font-mono text-amber-700 font-semibold">${r.ml} ml</td>
-                    <td class="py-3 px-4 text-right font-mono font-bold text-slate-900">${formatRp(r.omzet)}</td>
-                    <td class="py-3 px-4 text-right font-mono font-semibold text-emerald-600">+${formatRp(r.profit)}</td>
-                </tr>
-            `).join('');
         }
 
         // =========================================================================
@@ -2050,7 +1656,7 @@
 
         function resetSaleForm() {
             document.getElementById('editSaleId').value = '';
-            document.getElementById('saleDate').value = todayStr;
+            document.getElementById('saleDate').value = '';
             document.getElementById('saleCustomerSelect').value = '';
             document.getElementById('saleCustomerPhoneInfo').innerHTML = `<span>No. Tlp: <strong class="font-mono">-</strong></span><span>Alamat: <strong>-</strong></span>`;
             document.getElementById('saleProductSearch').value = '';
@@ -2096,8 +1702,6 @@
 
             if (filtered.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-500">Belum ada data penjualan.</td></tr>`;
-                document.getElementById('salesTableFooterCount').textContent = `0 transaksi`;
-                document.getElementById('salesTableFooterTotal').textContent = `Total: Rp 0`;
                 return;
             }
 
@@ -2249,7 +1853,11 @@
         function renderProductsTable() {
             const q = (document.getElementById('productCatalogSearch')?.value || '').toLowerCase().trim();
             const tbody = document.getElementById('productsTableBody');
-            const filtered = products.filter(p => p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q));
+            const filtered = products.filter(p =>
+                p.name.toLowerCase().includes(q) ||
+                p.sku.toLowerCase().includes(q) ||
+                (p.category && p.category.toLowerCase().includes(q))
+            );
 
             tbody.innerHTML = filtered.map(p => {
                 const stats = getProductSoldStats(p.id);
@@ -2258,7 +1866,7 @@
                     <tr class="hover:bg-slate-50">
                         <td class="py-3 px-4 font-mono font-bold text-xs text-slate-600">${p.sku}</td>
                         <td class="py-3 px-4 font-bold text-slate-900">${p.name}</td>
-                        <td class="py-3 px-3 text-xs text-slate-600">${p.category}</td>
+                        <td class="py-3 px-3 text-xs font-medium text-slate-700">${p.category || '-'}</td>
                         <td class="py-3 px-3 text-right font-mono font-bold text-emerald-700">${formatRp(p.costPerMl)}</td>
                         <td class="py-3 px-3 text-right font-mono text-slate-600">${formatRp(p.costPerMl * 100)}</td>
                         <td class="py-3 px-3 text-center"><span class="px-2.5 py-1 rounded-lg font-mono font-extrabold text-xs ${isLow ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-900'}">${p.stock} ml</span></td>
@@ -2283,6 +1891,7 @@
             document.getElementById('productModalTitle').textContent = 'Tambah Data Barang';
             document.getElementById('prodSku').value = 'PRF-0' + (products.length + 1);
             document.getElementById('prodName').value = '';
+            document.getElementById('prodCategory').value = '';
             document.getElementById('prodCostPerMl').value = 500;
             syncModalCost100Ml();
             document.getElementById('prodStock').value = 250;
@@ -2298,7 +1907,7 @@
             document.getElementById('productModalTitle').textContent = 'Edit Data Barang';
             document.getElementById('prodSku').value = p.sku;
             document.getElementById('prodName').value = p.name;
-            document.getElementById('prodCategory').value = p.category;
+            document.getElementById('prodCategory').value = p.category || '';
             document.getElementById('prodCostPerMl').value = p.costPerMl;
             syncModalCost100Ml();
             document.getElementById('prodStock').value = p.stock;
@@ -2317,7 +1926,7 @@
             const id = document.getElementById('editProductId').value;
             const sku = document.getElementById('prodSku').value.trim().toUpperCase();
             const name = document.getElementById('prodName').value.trim();
-            const category = document.getElementById('prodCategory').value;
+            const category = document.getElementById('prodCategory').value.trim();
             const costPerMl = Number(document.getElementById('prodCostPerMl').value) || 0;
             const stock = Number(document.getElementById('prodStock').value) || 0;
             const minStock = Number(document.getElementById('prodMinStock').value) || 50;
@@ -2584,11 +2193,6 @@
             reader.readAsText(file);
         }
 
-        function escapeCsvCell(val) {
-            const str = String(val ?? '');
-            return `"${str.replace(/"/g, '""')}"`;
-        }
-
         function exportReportCSV() {
             let csv = 'TANGGAL,KODE_PELANGGAN,NAMA_PELANGGAN,NO_TELEPON,KODE_BARANG,NAMA_BARANG,KEMASAN_ML,QTY_BOTOL,HARGA_JUAL,TOTAL_OMZET,EST_LABA\n';
             sales.forEach(s => {
@@ -2596,19 +2200,7 @@
                 const c = getCustomerById(s.customerId);
                 const total = s.qty * s.unitPrice;
                 const profit = s.qty * (s.unitPrice - (s.unitCost || 0));
-                csv += [
-                    escapeCsvCell(s.date),
-                    escapeCsvCell(c ? c.code : '-'),
-                    escapeCsvCell(c ? c.name : 'Umum'),
-                    escapeCsvCell(c ? c.phone : ''),
-                    escapeCsvCell(p ? p.sku : '-'),
-                    escapeCsvCell(p ? p.name : ''),
-                    escapeCsvCell(s.packagingMl || 30),
-                    escapeCsvCell(s.qty),
-                    escapeCsvCell(s.unitPrice),
-                    escapeCsvCell(total),
-                    escapeCsvCell(profit)
-                ].join(',') + '\n';
+                csv += `${s.date},${c ? c.code : '-'},"${c ? c.name : 'Umum'}","${c ? c.phone : ''}",${p ? p.sku : '-'},"${p ? p.name : ''}",${s.packagingMl || 30},${s.qty},${s.unitPrice},${total},${profit}\n`;
             });
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
@@ -2624,7 +2216,6 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('purchaseDate').value = todayStr;
-            document.getElementById('recapAnchorDate').value = todayStr;
             refreshAllViews();
             resetSaleForm();
             if (DEFAULT_SUPABASE_URL && DEFAULT_SUPABASE_ANON_KEY) {
